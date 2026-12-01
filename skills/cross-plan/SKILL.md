@@ -1,6 +1,6 @@
 ---
 name: cross-plan
-description: Turn a request into an approved, verifiable plan. Grill the user on what they want, demo the final state, identify the delta, grill how, break the work into Tasks with their own demos, set the problem solving philosophy, and get approval. Planning only.
+description: Turn a request into an approved, verifiable plan. Grill the user on what they want, demo the final state, identify the delta, grill how, break the work into Tasks with their own demos, define the permissions, and get approval. Planning only.
 disable-model-invocation: true
 ---
 
@@ -241,18 +241,14 @@ STEPS:
 2. In the `road map` field of the plan created in step 0, list every `Task` with its id, title, `Sub-plan` path, file scope, `depends-on` and whether it can run in parallel.
 3. Leave `road map evolution` empty. It is a log that the executor adds to if the road map changes during execution.
 
-## 5. Define The Problem Solving Philosophy
-
-# TODO (Permissions / Problem Solving Philosophy, undecided): keep this step, or turn it into "Define The Permissions"? Proposed: keep finding risk areas (step 5.1), and for each one ask the user `allowed`, `forbidden` or `ask first`, writing the answer into `Permissions`. The four categories in step 5.2 would then go: regressions through the executor's fix loop, an unreachable demo and scope creep always `needs-human`, and permissions into `Permissions` itself.
+## 5. Define The Permissions
 
 GOALS:
-* Fill in the `problem solving philosophy` field of the plan created in step 0.
-* Record the user's rules for handling problems tied to this plan's own work, such as a regression, a demo that can't be reached, a fix that needs files outside a `Task`'s scope, or a risky `Task`.
-* Do **not** ask about how a run behaves in general: how often it retries, when it contacts the user, or how it decides an open choice. Those are Run Settings.
-* Every category in step 5.2 has either a rule from the user or the explicit line `no rule`.
-* Do **not** define the defaults themselves, and do not try to cover every possible situation.
+* Complete the `permissions` field of the plan created in step 0.
+* Record the user's rules for the risky parts of this plan's work, such as a data migration, a destructive operation or a file many `Tasks` share.
+* Do **not** ask about how a run behaves in general: how often it retries, when it contacts the user, how it decides an open choice, or what it does when something fails. Those belong to the Execution Agent (ADRs 0004 and 0006).
+* Do **not** try to cover every possible situation. If step 5.1 finds no risk area, ask nothing.
 * Optional: Add any scope restrictions identified in this section to the `out of scope` field in the plan created in step 0.
-* Optional: Add any explicit permissions, or restrictions of permissions, that the user mentions about how the code may be edited to the `permissions` field in the plan created in step 0.
 
 STEPS:
 
@@ -262,33 +258,28 @@ GOALS:
 * Know which parts of the plan are most likely to cause problems, so the right questions get asked.
 
 STEPS:
-0. **Review the notes in the `problem solving philosophy` field of the plan template.**
+0. **Review the notes in the `permissions` field of the plan template.**
 1. Read the plan's `current delta`, the `road map`, every `Sub-plan`, and the code they touch. Identify risk areas. For example: files in many `Tasks`' file scopes, code with no tests, external services or APIs, data migrations, destructive operations, and `Tasks` with many dependents.
 2. Turn each risk area into a question for step 5.2, with a suggested rule. For example: "`Task` 7.3 runs a data migration. Should the executor always stop and ask before running it?" **Do not record the risks themselves in the plan.** They only shape the questions.
 
 ### 5.2. Interrogate For Rules
 
 GOALS:
-* Get the user's rules for each category below and for each risk area from step 5.1.
+* Get the user's rule for each risk area from step 5.1.
 
 STEPS:
-1. Run the **`/grill-how`** skill. Input the categories below, the risk-area questions from step 5.1, and all known context about `what` the plan must do and `how`. Ask about every category:
-   * **Regression:** what to do when a previous `Task`'s tests or demos break.
-   * **Demo can't be reached or looks wrong:** what to do when the final state seems impossible, or a demo itself seems mistaken.
-   * **Scope creep:** what to do when a fix needs files outside a `Task`'s file scope.
-   * **Permissions:** what the plan's work may change, such as installing dependencies or deleting files. Never shipping, and never what Claude Code's own settings control, such as network access or which commands may run.
-     # TODO (Permissions / Problem Solving Philosophy, undecided): whether this category stays here or moves into `Permissions` itself (see the TODO under step 5).
-2. If the user has no preference for a category, record `no rule` for it. Do not invent a rule.
+1. Run the **`/grill-how`** skill. Input the risk-area questions from step 5.1, and all known context about `what` the plan must do and `how`. Ask only about what the plan's work may change, such as installing dependencies or deleting files. Never shipping, never how a run handles problems, and never what Claude Code's own settings control, such as network access or which commands may run.
+2. If the user has no preference for a risk area, record nothing for it. Do not invent a rule.
 3. Rules apply to the whole plan by default. Only create a rule for a single `Task` if the user explicitly asks for one.
 
-### 5.3. Record The Philosophy
+### 5.3. Record The Permissions
 
 GOALS:
-* The `problem solving philosophy` field is complete and readable by an executor agent with no other context.
+* The `permissions` field is complete and readable by an executor agent with no other context.
 
 STEPS:
-1. In the `problem solving philosophy` field of the plan created in step 0, write one entry per category from step 5.2, then one entry per rule from the step 5.1 risk areas.
-2. Start any rule that applies to only one `Task` with that `Task`'s id. For example: `Task 7.2: always stop and ask before changing billing code.`
+1. In the `permissions` field of the plan created in step 0, write one entry per rule from step 5.2, in the user's words.
+2. Start any rule that applies to only one `Task` with that `Task`'s id, and add it to that `Task`'s `Sub-plan` as well. For example: `Task 7.2: always stop and ask before changing billing code.`
 
 ## 6. Finalize
 
@@ -346,7 +337,7 @@ STEPS:
    * a change to `how` → step 3,
    * a change to the `Task` breakdown → step 4.3, then the coverage check in step 4.5,
    * a change to a `Sub-plan` → step 4.4 for that `Task`,
-   * a change to the rules for handling problems → step 5.
+   * a change to the `permissions` → step 5.
 2. Update every file affected by the change, then go back to the review step you came from.
 
 ### 6.5. Final Approval

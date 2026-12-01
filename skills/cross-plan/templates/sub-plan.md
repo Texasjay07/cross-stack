@@ -21,7 +21,9 @@
 - <item>
 
 ## Permissions
-# TODO (Permissions / Problem Solving Philosophy, undecided): should each entry become `allowed`, `forbidden` or `ask first`, matching the plan's `Permissions`?
+- <rule>
+
+>Note: the `permissions` field holds the plan's `Permissions`, plus any rule that narrows them for this `Task`. A `Sub-plan` never allows what its plan forbids.
 
 
 ## Final State
