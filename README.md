@@ -18,19 +18,24 @@ The repo also holds the supporting skills this relies on: interview ("grilling")
 
 ## Overview
 
-```mermaid
-flowchart TD
-    R([Your request]) --> P["/cross-plan<br/>interview, demos, Tasks"]
-    P --> PF[("plan/plan-7.md<br/>one Sub-plan and demos per Task")]
-    PF --> X["/cross-execute"]
-    subgraph run [One run of /cross-execute]
-        B[Create the Plan Branch] --> V["Build the Verification Layer on it<br/>(runs /cross-verification)"]
-        V --> Q[Create the Execution Queue]
-        Q --> T[Run every Task on its own branch,<br/>each verified by a Judge before it merges]
-        T --> FV[Final verification of the whole plan]
-    end
-    X --> B
-    FV --> PR([One pull request for you to approve])
+```
+ Your request
+      │
+      ▼
+ /cross-plan       interview, demos, Tasks
+      │
+      ▼
+ plan/plan-7.md    one Sub-plan and demos per Task
+      │
+      ▼
+ /cross-execute    1. Create the Plan Branch
+      │            2. Build the Verification Layer on it (runs /cross-verification)
+      │            3. Create the Execution Queue
+      │            4. Run every Task on its own branch, each verified by a Judge
+      │               before it merges
+      │            5. Final verification of the whole plan
+      ▼
+ One pull request for you to approve
 ```
 
 | Stage | You | It produces |
@@ -57,18 +62,18 @@ The request: *"add a week view to the calendar."*
 
 ### Who does what
 
-```mermaid
-flowchart TD
-    U([You]) --- M[Main chat]
-    M --> EA[Execution Agent<br/>coordinates the run]
-    EA --> VH0[Verification Handler<br/>builds the layer]
-    EA --> S1[Execution Sub-agent<br/>Task 7.1]
-    EA --> S2[Execution Sub-agent<br/>Task 7.2]
-    EA --> FJ[Judge<br/>final verification]
-    S1 --> J1[Judge]
-    S1 --> VH1[Verification Handler]
-    S1 --> H1[arena or interrogate runners]
-    S2 --> J2[Judge]
+```
+ You
+ └── Main chat
+     └── Execution Agent                    coordinates the run
+         ├── Verification Handler           builds the layer
+         ├── Execution Sub-agent            Task 7.1
+         │   ├── Judge
+         │   ├── Verification Handler
+         │   └── arena or interrogate runners
+         ├── Execution Sub-agent            Task 7.2
+         │   └── Judge
+         └── Judge                          final verification
 ```
 
 | Agent | Defined in | Writes code | Runs Checks | Changes Checks |

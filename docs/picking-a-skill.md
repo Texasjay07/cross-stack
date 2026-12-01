@@ -4,29 +4,22 @@ Most of the time you need two commands: `/cross-plan`, then `/cross-execute`. Th
 
 ## Which one do I type?
 
-```mermaid
-flowchart TD
-    A(["What do you have right now?"]) --> B{"An approved plan?"}
+```
+ Do you have an approved plan?
+ ├── yes
+ │   ├── run all of it, or continue a stopped run   ▶  /cross-execute plan 7
+ │   └── run only some Tasks                        ▶  /cross-execute plan 7, tasks 7.1 and 7.2
+ └── no
+     ├── I want the change built by the stack       ▶  /cross-plan
+     └── I only want to think it through
+         ├── what I want, and what done means       ▶  /grill-what
+         ├── how it should be built                 ▶  /grill-how
+         ├── what must hold no matter what          ▶  /grill-non-negotiables
+         └── all of it, keeping the glossary and
+             decision records up to date            ▶  /grill-with-docs
 
-    B -- "yes" --> C{"What do you want to run?"}
-    C -- "all of it" --> C1["/cross-execute plan 7"]
-    C -- "only some Tasks" --> C2["/cross-execute plan 7, tasks 7.1 and 7.2"]
-    C -- "a run that was stopped" --> C3["/cross-execute plan 7 again.<br/>Finished Tasks are skipped"]
-
-    B -- "no" --> D{"Do you want it built by the stack?"}
-    D -- "yes" --> E["/cross-plan, then describe the change.<br/>It runs the interviews for you"]
-
-    D -- "no, I only want to think it through" --> F{"What is unclear?"}
-    F -- "what I want, and what done means" --> G["/grill-what"]
-    F -- "how it should be built" --> H["/grill-how"]
-    F -- "what must hold no matter what" --> I["/grill-non-negotiables"]
-    F -- "all of it, and keep the glossary<br/>and decision records up to date" --> J["/grill-with-docs"]
-
-    A --> K{"A plan, but you only want its Checks written?"}
-    K -- "yes" --> L["/cross-verification with the path to the plan"]
-
-    A --> M{"A project with no scripted way to drive the app?"}
-    M -- "yes" --> N["/create-verification-skill"]
+ I have a plan and only want its Checks written     ▶  /cross-verification
+ My project has no scripted way to drive the app    ▶  /create-verification-skill
 ```
 
 ## The skills you call yourself
@@ -43,23 +36,24 @@ flowchart TD
 
 `/cross-plan`, `/arena` and `/create-verification-skill` can only be started by you typing them. Claude will not start them on its own.
 
-## What `/cross-plan` and `/cross-execute` call for you
+## What the two main skills call for you
 
 You never need to type these during a plan or a run. They are listed so the names in a report make sense.
 
-```mermaid
-flowchart LR
-    CP["/cross-plan"] --> GW["grill-what<br/>step 1, and for gaps later"]
-    CP --> GH["grill-how-with-docs<br/>step 3"]
-    CP --> GN["grill-non-negotiables<br/>step 3"]
-    CP --> GH2["grill-how<br/>steps 4 and 5"]
+```
+ /cross-plan
+ ├── grill-what               step 1, and for gaps later
+ ├── grill-how-with-docs      step 3
+ ├── grill-non-negotiables    step 3
+ └── grill-how                steps 4 and 5
 
-    CE["/cross-execute"] --> CV["cross-verification<br/>writes the Checks first"]
-    CE --> PB["One playbook per piece of work:<br/>feature, bug-fix, refactoring or prototype"]
-    PB --> AR["architect<br/>sketch the shape before code"]
-    PB --> AN["arena<br/>several attempts, best one kept"]
-    PB --> IN["interrogate<br/>try to break a contested design"]
-    PB --> WH["why<br/>find the cause of a bug"]
+ /cross-execute
+ ├── cross-verification       writes the Checks first
+ └── one playbook per piece of work: feature, bug-fix, refactoring or prototype
+     ├── architect            sketch the shape before code
+     ├── arena                several attempts, the best one kept
+     ├── interrogate          try to break a contested design
+     └── why                  find the cause of a bug
 ```
 
 Every skill, with where it came from, is listed in the [skill catalogue](skill-catalogue.md).

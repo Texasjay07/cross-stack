@@ -7,17 +7,17 @@ Everything the stack writes lives in the project you are changing, never in this
 ```
 your-project/
 ├── plan/
-│   ├── plan-7.md                         the plan                                  ★ you approve this
+│   ├── plan-7.md                         the plan  ★ you approve this
 │   └── plan-7/
-│       ├── demos/                        demos of the finished result              ★ you approve these
+│       ├── demos/                        demos of the finished result  ★ you approve these
 │       │   ├── 01-week-view.html
 │       │   └── 01-week-view.spec.md      what the demo cannot show
-│       ├── task-1.md                     the Sub-plan of Task 7.1                  ★ you approve this
-│       ├── task-1-demos/                 that Task's own demos                     ★ you approve these
+│       ├── task-1.md                     the Sub-plan of Task 7.1  ★ you approve this
+│       ├── task-1-demos/                 that Task's own demos  ★ you approve these
 │       ├── task-2.md
 │       ├── task-2-demos/
-│       ├── execution-queue.md            what the run will do, and how far it is   ☆ worth watching
-│       ├── verdicts/                     what each Judge found                     ☆ read when stuck
+│       ├── execution-queue.md            what the run will do, and how far it is  ☆ worth watching
+│       ├── verdicts/                     what each Judge found  ☆ read when stuck
 │       │   ├── baseline.md               which Checks passed before any work
 │       │   └── V1.md
 │       ├── verification-layer-paths.txt  where the Checks are, for the hook
@@ -25,7 +25,7 @@ your-project/
 ├── test/  (or wherever the project keeps tests)
 │   ├── plan-7-coverage.md                the Coverage Map: which Check proves which requirement
 │   ├── ...the Checks...
-│   └── evidence/                         the output of the latest run of each Check   ☆ read when stuck
+│   └── evidence/                         the output of the latest run of each Check  ☆ read when stuck
 └── .cross-worktrees/                     one private copy of the project per running Task
 ```
 
@@ -35,63 +35,34 @@ your-project/
 
 ## Who writes what
 
-```mermaid
-flowchart LR
-    subgraph P ["/cross-plan, with you"]
-        P1["plan-7.md"]
-        P2["Sub-plans: task-1.md, task-2.md ..."]
-        P3["Demos and their spec files"]
-    end
+| Written by | Files | Built from |
+|---|---|---|
+| `/cross-plan`, with you | The plan, the Sub-plans, the demos and their spec files | Your answers |
+| A Verification Handler, at the start of a run | The Checks, the Coverage Map, the evidence | The plan, the Sub-plans and the demos. Never the code |
+| The Execution Agent, during a run | The queue, the verdicts, the two files for the hook, and the statuses and log inside the plan | The plan and what the other agents report |
+| Execution Sub-agents, one per Task | Your product code, on a Task Branch | The Sub-plan and the Judges' verdicts. Never the Checks |
 
-    subgraph V ["Verification Handler, at the start of a run"]
-        V1["The Checks"]
-        V2["Coverage Map"]
-        V3["Evidence of each Check run"]
-    end
-
-    subgraph X ["Execution Agent, during a run"]
-        X1["execution-queue.md"]
-        X2["verdicts/"]
-        X3["verification-layer-paths.txt and file-scopes/"]
-        X4["Statuses and the road map evolution log inside plan-7.md"]
-    end
-
-    subgraph S ["Execution Sub-agents, one per Task"]
-        S1["Your product code, on a Task Branch"]
-    end
-
-    P3 --> V1
-    P1 --> V1
-    P2 --> V1
-    P1 --> X1
-    P2 --> S1
-    V1 --> X2
-    X2 --> S1
-```
-
-Arrows mean "is built from". Two things are worth noticing:
-
-- **The Checks are built from the plan and the demos, never from the code.** They exist, and fail, before any product code is written.
-- **Product code is built from the Sub-plan and from verdicts.** The agent writing it never opens the Checks, the Coverage Map or the evidence.
+The Checks exist, and fail, before any product code is written. The agent writing the code never opens the Checks, the Coverage Map or the evidence.
 
 ## How one requirement travels
 
 Take one thing you asked for during planning: *"an empty week shows the message 'Nothing planned this week'."*
 
-```mermaid
-flowchart TD
-    A["You say it in the interview"] --> B["It appears in a demo you approve,<br/>or as a row in that demo's spec file"]
-    B --> C["It is listed under Final Verification<br/>in the plan and in the Sub-plan of Task 7.3"]
-    C --> D["A Verification Handler writes a Check for it"]
-    D --> E["The Check is run and fails,<br/>because the message does not exist yet"]
-    E --> F["The Coverage Map records: this requirement, this Check, this evidence folder"]
-    F --> G["A Sub-agent builds Task 7.3 from the Sub-plan, without seeing the Check"]
-    G --> H{"A Judge runs the Check"}
-    H -- "fails" --> I["The verdict names the cause in the code.<br/>The Sub-agent fixes it"]
-    I --> H
-    H -- "passes" --> J["Task 7.3 merges into the Plan Branch"]
-    J --> K["The final Judge runs it once more with everything merged"]
-    K --> L["The pull request reports the result and points to the evidence"]
+```
+ You say it in the interview
+   ▶ it is in a demo you approve, or a row of that demo's spec file
+   ▶ it is listed under Final Verification, in the plan and in Task 7.3's Sub-plan
+   ▶ a Verification Handler writes a Check for it
+   ▶ the Check fails, because the message does not exist yet
+   ▶ the Coverage Map records: this requirement, this Check, this evidence folder
+
+ A Sub-agent builds Task 7.3 from the Sub-plan, without seeing the Check
+   ▶ a Judge runs the Check ──┐
+        ▲                     │ fails: the verdict names the cause in the code
+        └── the Sub-agent fixes it
+   ▶ passes: Task 7.3 merges into the Plan Branch
+   ▶ the final Judge runs it once more with everything merged
+   ▶ the pull request reports the result and points to the evidence
 ```
 
 If a requirement has no Check, the Coverage Map says so with a reason, and the run reports it.
@@ -100,15 +71,15 @@ If a requirement has no Check, the Coverage Map says so with a reason, and the r
 
 | Section | What it holds | Written in |
 |---|---|---|
-| Goal | One sentence to one paragraph on what will be accomplished | Step 1.1 |
+| Goal | One sentence to one paragraph on what will be accomplished | Step 1 |
 | Why | Why you want it, why this result, why this approach | Steps 1 and 3 |
 | Out of scope | What the plan deliberately does not cover | Any step |
 | Permissions | Hard rules about how the code may be edited, in your words | Step 5 |
-| Final State | A description of the finished result | Step 1.4 |
-| Final Verification | Every demo, rule and spec that must hold | Steps 1.4 and 3.2 |
+| Final State | A description of the finished result | Step 1 |
+| Final Verification | Every demo, rule and spec that must hold | Steps 1 and 3 |
 | Current Delta | The gap between the code today and the final state | Step 2 |
 | How | The directions you gave for building it | Step 3 |
-| Road Map | One row per Task: its Sub-plan, the files it may touch, what it waits for | Step 4.5 |
+| Road Map | One row per Task: its Sub-plan, the files it may touch, what it waits for | Step 4 |
 | Road map evolution | A dated log of what a run did and changed | During execution |
 
 A Sub-plan has the same sections for one Task, except the Road Map. A Task's file scope is written only in the plan's Road Map.
@@ -134,20 +105,14 @@ A Sub-plan has the same sections for one Task, except the Road Map. A Task's fil
 
 An entry moves through these statuses:
 
-```mermaid
-stateDiagram-v2
-    state "needs-human" as needs
-    [*] --> pending
-    pending --> running: everything it waits for is done
-    running --> done: verified and merged
-    running --> needs: only you can decide
-    needs --> running: you answer
-    needs --> skipped: you drop the entry
-    running --> failed: its agent could not run, twice
-    pending --> skipped: it waits for a failed or dropped entry, or you stop the run
-    done --> [*]
-    skipped --> [*]
-    failed --> [*]
+```
+ pending ▶ running ▶ done
+              │  ▲
+              ▼  │ you answer
+          needs-human ▶ skipped      you drop the entry
+
+ running ▶ failed       its agent could not run, twice
+ pending ▶ skipped      it waits for a failed or dropped entry, or you stop the run
 ```
 
 ## Reading a verdict
