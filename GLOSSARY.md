@@ -96,10 +96,9 @@ _Avoid_: verification agent, verification handler agent, test writer
 The settings one `Execution Agent` runs with: which agents do the work, how many at once, how the run behaves when it is stuck, and how it ships. Each `Execution Agent` starts from its defaults and holds any changes the user asked for. They are never part of the plan.
 _Avoid_: agent and autonomy settings, settings block, config
 
-**Problem Solving Philosophy**:
-A plan's rules for handling problems tied to its own work, such as regressions, scope creep or a risky `Task`. How a run behaves in general when it is stuck (retries, when to contact the user, undecided choices) belongs to the `Run Settings`.
-_Avoid_: Emergency Strategy
-# TODO (Permissions / Problem Solving Philosophy, undecided): if this is folded into `Permissions` (`allowed` / `forbidden` / `ask first`), remove this term and redefine `Permissions` here.
+**Permissions**:
+A plan's or `Sub-plan`'s rules for how its code may be edited, such as files that must not be touched or one kind of change that is allowed, each written as a plain sentence. A `Sub-plan`'s only narrow those of its plan. They never cover shipping or how a run handles problems.
+_Avoid_: Problem Solving Philosophy, Emergency Strategy
 
 **Plan Branch**:
 The one branch that collects all the work of one run of a plan, started from the branch the user was on.

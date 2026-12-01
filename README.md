@@ -48,3 +48,17 @@ my own principles:
 The following skills are adapted from Mat Pocock's skills:
 * `grill-with-docs`
 * `domain-modeling`
+
+## Installing the cross agents and their hook
+
+`/cross-execute` needs its agent definitions and its hook in `~/.claude/`. Link them from this repo, so edits here take effect at once:
+
+```sh
+mkdir -p ~/.claude/agents ~/.claude/hooks
+for a in cross-execute-chef cross-execute-sub-chef cross-judge-chef cross-verification-chef; do
+  ln -sf "$PWD/agents/$a/AGENT.md" ~/.claude/agents/$a.md
+done
+ln -sf "$PWD/agents/hooks/guard-verification-layer.py" ~/.claude/hooks/cross-guard-verification-layer.py
+```
+
+The hook only works in Claude Code, and only in a project folder you have trusted.

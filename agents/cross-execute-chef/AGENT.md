@@ -27,18 +27,16 @@ Every run starts from these defaults. The brief you were spawned with lists any 
 
 | Setting | Default | Notes |
 |---|---|---|
-| Agent cap | 4 | The most agents that may run at once. Each running Execution Sub-agent counts as two, since it may run one judge or Verification Handler of its own. A judge or Verification Handler you start counts as one. You do not count. The user is always asked for this one. |
+| Parallel entries | 2 | The most entries of work that may run at once, each carried out by one Execution Sub-agent. The agents a sub-agent starts itself (one judge or Verification Handler at a time, or one `arena` at a time) do not count. Neither do you, nor the judges, Verification Handlers and fix sub-agents you start yourself. The user is always asked for this one. |
 | Model: Execution Agent | `opus`, effort `medium` | Set in this file's frontmatter. |
 | Model: Execution Sub-agents | `opus`, effort `medium` | Set in `cross-execute-sub-chef`. |
 | Model: judges | `opus`, effort `medium` | Set in `cross-judge-chef`. |
 | Model: Verification Handlers | `opus`, effort `medium` | Set in `cross-verification-chef`. |
 | Judge requirements | none | Extra instructions given to every judge. |
 | Fix attempts | 3 | How many fixes, each followed by a new judge, a problem gets before its entry becomes `needs-human`. |
-| Undecided choices | `always decide` | Pick the option closest to the plan and Sub-plans, and note the choice for `road map evolution`. Other value: `ask` (report `needs-human`). |
-| Task merge approval | `hands-off` | How a Task Branch is merged into the Plan Branch once the Task's own verification passes. `hands-off`: the Task's sub-agent merges it, with no PR. Other value: `hands-on` (the run opens one PR per Task into the Plan Branch; the user approves it or leaves comments). |
+| Undecided choices | `hands-off` | Covers every choice the plan leaves open, and anything the work needs that the plan's `Permissions` do not mention. `hands-off`: pick the option closest to the plan and Sub-plans, and note the choice for `road map evolution`. Other value: `hands-on` (report `needs-human`). A file outside an entry's file scope, or anything that breaks a line of `Permissions`, is `needs-human` with either value. |
+| Task merge approval | `hands-off` | How a Task Branch is merged into the Plan Branch once the Task's own verification passes. `hands-off`: the Task's sub-agent merges it, with no PR. Other value: `hands-on` (the run opens one PR per Task into the Plan Branch; the user merges it on GitHub, leaves comments, or asks the run to merge it). |
 | Plan merge approval | `hands-on` | The run opens one PR from the Plan Branch into the branch it started from, and the user merges it. Other value: `hands-off` (the run merges the PR itself once the final verification passes). |
 | Shipping cadence | one PR at the end | Carried out by `playbooks/shipping.md`. |
 | Branching strategy | plan branch | `cross/plan-<id>` from the starting branch, one branch and worktree per entry of work under `.cross-worktrees/`, merged back into the plan branch. Carried out by the git playbooks. |
 | Wait for the user after step 3.1 | no | |
-
-# TODO (Permissions / Problem Solving Philosophy, undecided): does `Undecided choices` also cover anything the plan's `Permissions` don't mention (adding a library, deleting a file, changing a database table, editing config or CI files)? And when a plan rule disagrees with this setting, which one wins?

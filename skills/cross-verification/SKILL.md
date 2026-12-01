@@ -23,12 +23,12 @@ Update the project's Verification Layer so that it passes if and only if the pro
 ## Input
 
 * **Required:** the path from the project root to each plan and/or Sub-plan to cover. A plan path alone means the plan **and every Task in its Road Map**. Sub-plan paths alone mean only those Tasks, plus any plan-level item they inherit.
-* **Optional:** an *agent and autonomy settings* block from the caller (normally `/cross-execute` step 0) with any of:
+* **Optional:** Run Settings from the caller (normally `/cross-execute`) with any of:
   * `judge model`: the model the judge runs on.
   * `judge requirements`: extra instructions for the judge.
-  * `dispute rule`: what to do when the judge disputes coverage after a fix.
+  * `fix attempts`: how many times a judge's dispute is fixed and judged again.
 
-If no settings block is given, the judge runs on the parent model with no extra requirements, and the dispute rule is: keep fixing and re-judging until the judge is satisfied.
+If none are given, the judge runs on the parent model with no extra requirements, and a dispute is fixed and judged again up to 3 times.
 
 ## Output
 
@@ -50,7 +50,7 @@ GOALS:
 
 STEPS:
 1. **Copy steps 0–7 of this skill into the to-do list tool** before doing anything else, and keep it updated as you go.
-2. Read the settings block from the input. Write down the judge model, judge requirements and dispute rule, using the defaults from the Input section for anything missing.
+2. Read the Run Settings from the input. Write down the judge model, judge requirements and fix attempts, using the defaults from the Input section for anything missing.
 
 ## 1. Identify The Verification Layer
 
@@ -70,7 +70,7 @@ GOALS:
 
 STEPS:
 1. Open every plan and Sub-plan in scope, as defined in the Input section. If only Tasks were given, also open their parent plan.
-2. Read each file's `goal`, `final state`, `final verification`, `how`, `out of scope` and `problem solving philosophy`.
+2. Read each file's `goal`, `final state`, `final verification`, `how`, `out of scope` and `permissions`.
 3. Open every demo and every `.spec.md` listed in those `final verification` lists, global and per Task.
 4. Note whether the plan or any Task says to start the Verification Layer from scratch.
 
@@ -126,7 +126,7 @@ STEPS:
    * for each `final verification` item: `covered`, `partial` or `uncovered`, with a reason;
    * for each new or altered Check: `red for the right reason`, `red for the wrong reason` or `green`, with a reason, and for each guard Check whether it really is already true and would catch a break;
    * any Check that looks weakened compared with the spec.
-4. **Handle disputes.** Fix every result that is not `covered` or `red for the right reason` under step 5's rules, re-run step 6.1, and spawn a **new** judge. Repeat according to the `dispute rule` from step 0.
+4. **Handle disputes.** Fix every result that is not `covered` or `red for the right reason` under step 5's rules, re-run step 6.1, and spawn a **new** judge. Repeat up to the `fix attempts` from step 0, then return the dispute as still open (step 7.5).
 
 ## 7. Return
 

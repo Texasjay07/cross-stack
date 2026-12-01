@@ -10,6 +10,8 @@ cross-execute-sub-chef  may not read, search or edit the Verification Layer, may
                         edit the files on that list.
 cross-execute-chef      may not edit the Verification Layer and may not run Checks.
 
+Plan files are everything under plan/plan-*. Any other folder named plan is product code.
+
 The Verification Layer's paths come from every plan/plan-*/verification-layer-paths.txt
 in the project root, written by the Execution Agent after step 2: one path per line,
 relative to the project root, and `command: <command>` lines for commands that run Checks.
@@ -182,7 +184,7 @@ def main():
             deny(refused + "only a Verification Handler changes the Verification Layer.")
         if sub_agent:
             rel = relative(target) or ""
-            if under(rel, "plan"):
+            if rel.startswith("plan/plan-"):
                 deny(refused + "only the Execution Agent writes the plan files. Put it in your report.")
             worktrees = os.path.join(root, WORKTREES) + os.sep
             if not target.startswith(worktrees):
