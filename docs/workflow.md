@@ -15,23 +15,7 @@ Related pages: [what ends up on disk](plan-files.md), [when it stops and asks yo
 
 You are involved at the start (planning) and at the end (approving). In between, the run works in the background and only comes to you when it is stuck.
 
-```
- YOU                                      THE STACK
- ───                                      ─────────
- type /cross-plan, describe the change
- answer: what do you want?         ───▶   builds demos of the finished result
- approve the demos                 ◀───
- answer: how should it be built?
- approve the Tasks, then the plan  ───▶   plan/plan-7.md, status approved
-
- type /cross-execute plan 7
- choose the settings               ───▶   works in the background:
-                                          Plan Branch ▶ Checks ▶ Tasks ▶ final verification
- answer, only if it gets stuck     ◀───   "Task 7.2 needs you"
- read the report                   ◀───   one pull request
- compare the result with the demos
- approve, then merge
-```
+![What you do and what the stack does, from typing /cross-plan to merging the pull request](images/journey.svg)
 
 ## Before you start
 
@@ -46,18 +30,7 @@ You are involved at the start (planning) and at the end (approving). In between,
 
 It decides **what** you want first. Nothing about **how** is decided until you have approved a demo of the result.
 
-```
- 0 Setup ▶ 1 WHAT ▶ 2 Delta ▶ 3 HOW ▶ 4 Tasks ▶ 5 Permissions ▶ 6 Finalize ▶ approved
-             ↺                  │        ↺                          │
-       revise the demos         │   revise the breakdown            │
-       until you are            │   and each Task's demos           │
-       satisfied                │                                   │
-             ▲                  │                                   │
-             └── an answer changed WHAT you want                    │
-             ▲                                                      │
-             └────────── any change you ask for goes back ──────────┘
-                         to the step that owns it
-```
+![The seven steps of /cross-plan and the loops back to earlier steps](images/plan-steps.svg)
 
 | Step | What happens | What you do |
 |---|---|---|
@@ -96,14 +69,7 @@ How work is shipped (branches, commits, pull requests) and how a run behaves whe
 
 ### The life of a plan
 
-```
- writing in progress ▶ draft ▶ approved ▶ in progress ▶ done
-                                             │    ▲
-                                you stop it  ▼    │  /cross-execute again
-                                            paused
-
- At any point before done: discarded, when you no longer want it.
-```
+![The statuses of a plan, from writing in progress to done](images/plan-status.svg)
 
 Each Sub-plan carries the same statuses for its own Task.
 
@@ -113,25 +79,7 @@ Type `/cross-execute plan 7` to run the whole plan, or name Tasks to run only th
 
 Before anything runs you are asked three things: how many Tasks may run at once, whether to change any other [setting](execution-settings.md), and whether the plan and Tasks named are the right ones. Then the run goes to the background.
 
-```
- Plan Branch created ▶ Checks written from the demos ▶ Execution Queue written
-                       (every new one fails,                  │
-                        as it should)                         │
-                ┌─────────────────────────────────────────────┤
-                ▼                                             ▼
-            Task 7.1                                      Task 7.2
-      build ▶ Judge ▶ merge                         build ▶ Judge ▶ merge
-                └──────────────────────┬──────────────────────┘
-                                       ▼
-                                   Task 7.3              waited for both
-                             build ▶ Judge ▶ merge
-                                       │
-                                       ▼
-                     Final Judge: every Check of the plan
-                                       │
-                                       ▼
-                               One pull request
-```
+![Inside a run: Tasks 7.1 and 7.2 are built side by side, each judged and merged, then Task 7.3, the final Judge and one pull request](images/run.svg)
 
 Each `build ▶ Judge` is a loop: when the Judge reports a problem, the Task is fixed from the verdict and judged again, three times by default before it stops and asks you. The loop is drawn in [task life cycle](task-life-cycle.md) and [a Judge's verdict](judge-decision.md).
 

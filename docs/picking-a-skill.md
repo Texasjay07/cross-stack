@@ -4,23 +4,7 @@ Most of the time you need two commands: `/cross-plan`, then `/cross-execute`. Th
 
 ## Which one do I type?
 
-```
- Do you have an approved plan?
- ├── yes
- │   ├── run all of it, or continue a stopped run   ▶  /cross-execute plan 7
- │   └── run only some Tasks                        ▶  /cross-execute plan 7, tasks 7.1 and 7.2
- └── no
-     ├── I want the change built by the stack       ▶  /cross-plan
-     └── I only want to think it through
-         ├── what I want, and what done means       ▶  /grill-what
-         ├── how it should be built                 ▶  /grill-how
-         ├── what must hold no matter what          ▶  /grill-non-negotiables
-         └── all of it, keeping the glossary and
-             decision records up to date            ▶  /grill-with-docs
-
- I have a plan and only want its Checks written     ▶  /cross-verification
- My project has no scripted way to drive the app    ▶  /create-verification-skill
-```
+![Which skill to type, depending on what you have](images/pick-a-skill.svg)
 
 ## The skills you call yourself
 
@@ -40,21 +24,7 @@ Most of the time you need two commands: `/cross-plan`, then `/cross-execute`. Th
 
 You never need to type these during a plan or a run. They are listed so the names in a report make sense.
 
-```
- /cross-plan
- ├── grill-what               step 1, and for gaps later
- ├── grill-how-with-docs      step 3
- ├── grill-non-negotiables    step 3
- └── grill-how                steps 4 and 5
-
- /cross-execute
- ├── cross-verification       writes the Checks first
- └── one playbook per piece of work: feature, bug-fix, refactoring or prototype
-     ├── architect            sketch the shape before code
-     ├── arena                several attempts, the best one kept
-     ├── interrogate          try to break a contested design
-     └── why                  find the cause of a bug
-```
+![The skills that /cross-plan and /cross-execute call for you](images/calls.svg)
 
 Every skill, with where it came from, is listed in the [skill catalogue](skill-catalogue.md).
 

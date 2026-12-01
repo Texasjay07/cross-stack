@@ -18,25 +18,7 @@ The repo also holds the supporting skills this relies on: interview ("grilling")
 
 ## Overview
 
-```
- Your request
-      │
-      ▼
- /cross-plan       interview, demos, Tasks
-      │
-      ▼
- plan/plan-7.md    one Sub-plan and demos per Task
-      │
-      ▼
- /cross-execute    1. Create the Plan Branch
-      │            2. Build the Verification Layer on it (runs /cross-verification)
-      │            3. Create the Execution Queue
-      │            4. Run every Task on its own branch, each verified by a Judge
-      │               before it merges
-      │            5. Final verification of the whole plan
-      ▼
- One pull request for you to approve
-```
+![From your request to one pull request: /cross-plan writes the plan, then one run of /cross-execute creates the Plan Branch, writes the Checks, queues and runs the Tasks, and a Judge verifies each](docs/images/overview.svg)
 
 | Stage | You | It produces |
 |---|---|---|
@@ -62,19 +44,7 @@ The request: *"add a week view to the calendar."*
 
 ### Who does what
 
-```
- You
- └── Main chat
-     └── Execution Agent                    coordinates the run
-         ├── Verification Handler           builds the layer
-         ├── Execution Sub-agent            Task 7.1
-         │   ├── Judge
-         │   ├── Verification Handler
-         │   └── arena or interrogate runners
-         ├── Execution Sub-agent            Task 7.2
-         │   └── Judge
-         └── Judge                          final verification
-```
+![The agents of a run: the Execution Agent starts a Verification Handler, one Execution Sub-agent per Task and the final Judge; each Sub-agent starts its own Judge](docs/images/agents.svg)
 
 | Agent | Defined in | Writes code | Runs Checks | Changes Checks |
 |---|---|---|---|---|

@@ -2,15 +2,7 @@
 
 Planning is a conversation, so `/cross-plan` asks you things all the time. `/cross-execute` is the opposite: it asks a few things before it starts, then works in the background and comes back only when a decision is yours alone. This page lists every such moment and what your answer leads to.
 
-```
- BEFORE THE RUN                DURING THE RUN               AFTER THE RUN
- ──────────────                ──────────────               ─────────────
- How many Tasks at once?       Nothing, unless it is        Do you approve the result?
- Change any other setting?     stuck. Then one message      Merge the pull request.
- Right plan and Tasks?         with every open question.
- Uncommitted changes:
- commit, stash or cancel?
-```
+![What you are asked before, during and after a run](images/asks-when.svg)
 
 ## Before the run starts
 
@@ -56,27 +48,13 @@ One case is reported but not asked: an agent that cannot run at all is retried o
 
 You answer in your own words. No fixed options are offered. Your answer is treated as one of these:
 
-```
- "Here is how to do it"   ▶  the same Sub-agent resumes, with a fresh set of fix attempts
- "I fixed it myself"      ▶  a fresh Judge verifies the entry
- "That Check is wrong"    ▶  a Verification Handler changes that one Check ▶ a fresh Judge
- "Drop this entry"        ▶  it is skipped, with every entry that waits for it
- "Stop the run"           ▶  running entries finish, the rest is skipped, the plan is paused
-```
+![What each kind of answer leads to](images/answers.svg)
 
 ### When a Task's pull request waits for you
 
 This only happens with `Task merge approval` set to `hands-on`. The message says "review the PR at" with a link. On GitHub you can:
 
-```
- Merge it                 ▶  entries that waited for this Task start
-                             (a Judge verifies the Plan Branch first, if other work
-                              was merged in between)
- Leave comments           ▶  a fresh Sub-agent works through them ▶ a Judge verifies
-                             ▶ the pull request is updated and waits for you again
- Ask the run to merge it  ▶  verified again if the Plan Branch moved, then merged.
-                             You are not asked again unless that verification fails
-```
+![What happens when you merge, comment on, or ask the run to merge a Task's pull request](images/task-pr.svg)
 
 Merge with a merge commit, never a squash, so every verified commit is kept.
 

@@ -48,22 +48,7 @@ The Checks exist, and fail, before any product code is written. The agent writin
 
 Take one thing you asked for during planning: *"an empty week shows the message 'Nothing planned this week'."*
 
-```
- You say it in the interview
-   ▶ it is in a demo you approve, or a row of that demo's spec file
-   ▶ it is listed under Final Verification, in the plan and in Task 7.3's Sub-plan
-   ▶ a Verification Handler writes a Check for it
-   ▶ the Check fails, because the message does not exist yet
-   ▶ the Coverage Map records: this requirement, this Check, this evidence folder
-
- A Sub-agent builds Task 7.3 from the Sub-plan, without seeing the Check
-   ▶ a Judge runs the Check ──┐
-        ▲                     │ fails: the verdict names the cause in the code
-        └── the Sub-agent fixes it
-   ▶ passes: Task 7.3 merges into the Plan Branch
-   ▶ the final Judge runs it once more with everything merged
-   ▶ the pull request reports the result and points to the evidence
-```
+![How one requirement travels from the interview to a Check, a Judge and the pull request](images/requirement.svg)
 
 If a requirement has no Check, the Coverage Map says so with a reason, and the run reports it.
 
@@ -105,15 +90,7 @@ A Sub-plan has the same sections for one Task, except the Road Map. A Task's fil
 
 An entry moves through these statuses:
 
-```
- pending ▶ running ▶ done
-              │  ▲
-              ▼  │ you answer
-          needs-human ▶ skipped      you drop the entry
-
- running ▶ failed       its agent could not run, twice
- pending ▶ skipped      it waits for a failed or dropped entry, or you stop the run
-```
+![The statuses of a queue entry](images/entry-status.svg)
 
 ## Reading a verdict
 

@@ -30,3 +30,6 @@
 ## Why It Works This Way
 * [Decision records](adr/)
 * [Glossary](../GLOSSARY.md)
+
+## The Diagrams
+Every diagram is an SVG in [`images/`](images/), drawn by [`images/build.py`](images/build.py). To change one, edit its function there and run `python3 docs/images/build.py`.

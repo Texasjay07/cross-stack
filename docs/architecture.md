@@ -6,40 +6,15 @@ You do not need this page to use the stack. It explains the names that appear in
 
 An agent that writes the code, writes the tests and decides whether the tests pass tends to fit the tests to the code. The stack gives those three jobs to three different kinds of agent, and puts your approval before and after all of them.
 
-```
- You approve    ▶  Verification Handler  ▶  Execution Sub-agent   ▶  Judge         ▶  You compare
- demos of          writes Checks            writes the code,         runs the         the result
- the result        from the demos           never sees the Checks    Checks           with the demos
-                                                   ▲                   │
-                                                   └── problem: the cause in the code
-```
+![You approve demos, a Verification Handler writes Checks, a Sub-agent writes code without seeing them, a Judge runs them, and you compare the result](images/idea.svg)
 
 ## The three skills
 
-```
- Your request
-   ▶ /cross-plan            interviews you, builds demos, splits the work into Tasks
-   ▶ the plan, one Sub-plan per Task, and the demos
-   ▶ /cross-execute         runs the plan with the agents below
-       ▶ /cross-verification    called first: turns every requirement into a Check
-       ▶ the Tasks are built, each verified before it merges
-   ▶ one pull request
-```
+![The three skills: /cross-plan, then /cross-execute, which calls /cross-verification first](images/overview.svg)
 
 ## The agents
 
-```
- You
- └── Claude in your session          asks you things and shows you reports
-     └── Execution Agent             coordinates one run in the background
-         ├── Verification Handler    builds the Checks at the start
-         ├── Execution Sub-agent     builds Task 7.1
-         │   ├── Judge               verifies Task 7.1
-         │   └── Runner              one attempt in an arena
-         ├── Execution Sub-agent     builds Task 7.2
-         │   └── Judge               verifies Task 7.2
-         └── Judge                   final verification
-```
+![The agents of a run and who starts whom](images/agents.svg)
 
 | Agent | Its job | Product code | The Checks | Plan files, queue, verdicts |
 |---|---|---|---|---|
