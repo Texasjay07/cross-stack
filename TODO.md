@@ -16,7 +16,6 @@ Eleven files still need something from you: seven carry a TODO marker or are unf
 
 | File | Decision you need to make |
 |---|---|
-| [cross-mode/SKILL.md](skills/cross-mode/SKILL.md) | The file is empty. Decide what `cross-mode` is, or delete it. |
 | [arena/SKILL.md:30](skills/arena/SKILL.md#L30) | It looks for a line called `arena judge pool`, but your models file calls it `arena cross-judge pool`. Pick one name; until then the judge lookup misses. |
 | [cross-verification-chef/AGENT.md](agents/cross-verification-chef/AGENT.md) | Nothing technically stops a Verification Handler from editing product code. Leave it as a written rule, or add a hook like the other agents have? |
 | [cross-execute-chef/AGENT.md](agents/cross-execute-chef/AGENT.md) | `Parallel entries` defaults to 2 (same parallelism as the old cap of 4). Confirm or change the default. |
