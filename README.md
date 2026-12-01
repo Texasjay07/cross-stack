@@ -6,29 +6,17 @@ An agent that writes the code, writes the tests and decides whether the tests pa
 
 The repo also holds the supporting skills this relies on: interview ("grilling") skills, a set of working principles, and skills adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) and from Matt Pocock.
 
-## The three ideas
+### Table Of Contents:
+* [Overview](#overview)
+* [Setup](#install)
+* [How A Run Works?](#how-a-run-works)
+* [Example Walk-Through](#a-walk-through)
+* [Repo Layout](#repo-layout)
+* [Repo Status](#status)
 
-```mermaid
-flowchart LR
-    subgraph one [1. Demo first]
-        A[You describe what you want] --> B[A demo of the finished result] --> C[You approve it]
-    end
-    subgraph two [2. Red first]
-        D[Checks are written from the demo] --> E[Every new Check must fail now]
-    end
-    subgraph three [3. Separate roles]
-        F[One agent writes code] --> G[A different agent runs the Checks]
-    end
-    one --> two --> three
-```
+>[**Where to read more?**](#where-to-read-more)
 
-| Idea | What it means | Why |
-|---|---|---|
-| **Demo first** | `/cross-plan` builds a clickable prototype, slides, a video or a spec of the final state, and you approve it before anyone discusses how to build it. | You and the agents agree on the target while it is still cheap to change. |
-| **Red first** | A **Check** is one runnable test tied to one requirement. All Checks are written from the approved demos before execution, and each new one must fail because the behavior is missing. | A Check that has never been seen failing has not been shown to detect anything. ([ADR 0001](docs/adr/0001-red-first-verification-layer.md)) |
-| **Separate roles** | The agent that writes code never reads or runs a Check. A fresh **Judge** runs them and reports a verdict. Only a **Verification Handler** may change a Check. | An agent that can see or edit its own tests bends them, and telling it not to has little effect. ([ADR 0003](docs/adr/0003-a-fresh-judge-runs-every-verification.md), [ADR 0005](docs/adr/0005-only-a-verification-handler-changes-the-verification-layer.md)) |
-
-## The big picture
+## Overview
 
 ```mermaid
 flowchart TD
@@ -107,97 +95,7 @@ The Execution Agent first writes down everything the run will do and what each e
 | V4 | verification | every Task in the run | V3 | judge |
 | E2 | | ship the run | V4 | sub-agent |
 
-### The life of one Task
-
-```mermaid
-flowchart TD
-    A[Read the Sub-plan and its demos] --> B[Create a branch and a private copy of the project]
-    B --> C[Break the Task into Actionable Items<br/>and check the list covers the Sub-plan]
-    C --> D[Build one item, commit]
-    D --> E{Does this item complete<br/>a requirement?}
-    E -- no --> G
-    E -- yes --> F[Judge runs every Check]
-    F --> G{More items?}
-    G -- yes --> D
-    G -- no --> H[Take in the latest Plan Branch]
-    H --> I[Judge runs every Check<br/>nothing is excused]
-    I -- pass --> J{Task merge approval}
-    J -- hands-off --> K[Fast-forward the Plan Branch]
-    J -- hands-on --> L[Open a pull request for you]
-```
-
-An **Actionable Item** is one small outcome inside a Task, usually one commit. The steps are in [`handle-task.md`](skills/cross-execute/playbooks/handle-task.md) and [`task-decompose.md`](skills/cross-execute/playbooks/task-decompose.md). How an item is built depends on its kind: [`feature`](skills/cross-execute/playbooks/feature.md), [`bug-fix`](skills/cross-execute/playbooks/bug-fix.md), [`refactoring`](skills/cross-execute/playbooks/refactoring.md) or [`prototype`](skills/cross-execute/playbooks/prototype.md), all adapted from pstack.
-
-### What a Judge's verdict leads to
-
-```mermaid
-flowchart TD
-    V[Judge's verdict] --> P[pass]
-    V --> M[moved code:<br/>a Check points at a file that was renamed]
-    V --> F[flaky Check:<br/>fails one run, passes the next]
-    V --> C[a Check contradicts the plan]
-    V --> X[problem]
-    P --> N[Carry on]
-    M --> VH[Verification Handler re-points<br/>or repairs that one Check]
-    F --> VH
-    VH --> RJ[New Judge]
-    C --> HU[Stop and ask you]
-    X --> FX[Fix from the verdict, commit]
-    FX --> RJ
-    RJ -- same failures --> UN[Undo that fix,<br/>try something different]
-    UN --> FX
-    RJ -- out of attempts --> HU
-    RJ -- pass --> N
-```
-
-Each verification point gets a fixed number of fix attempts (3 by default), and no attempt may repeat an earlier one. A Task that is stuck stops and waits for you, while the other Tasks keep running.
-
-### Branches
-
-```mermaid
-gitGraph
-    commit id: "your branch"
-    branch plan-7
-    commit id: "plan branch created"
-    branch task-1
-    commit id: "7.1 item 1"
-    commit id: "7.1 item 2"
-    checkout plan-7
-    branch task-2
-    commit id: "7.2 item 1"
-    checkout plan-7
-    merge task-1 tag: "judge passed"
-    checkout task-2
-    merge plan-7 id: "take in 7.1"
-    commit id: "7.2 item 2"
-    checkout plan-7
-    merge task-2 tag: "judge passed"
-    checkout main
-    merge plan-7 tag: "one PR"
-```
-
-The real names are `cross/plan-7` for the Plan Branch and `cross/plan-7-task-1` for a Task Branch. A Task Branch always takes in the Plan Branch and is verified again before it merges, and it merges by fast-forward, so the Plan Branch only ever holds commits a Judge has passed. Git rules are in [`new-branch.md`](skills/cross-execute/playbooks/new-branch.md), [`merge.md`](skills/cross-execute/playbooks/merge.md), [`opening-a-pr.md`](skills/cross-execute/playbooks/opening-a-pr.md) and [`shipping.md`](skills/cross-execute/playbooks/shipping.md).
-
-## Settings for a run
-
-The plan says what to build. How a run behaves is chosen when it starts and belongs to the Execution Agent, so the same plan can be run cautiously or freely without rewriting it ([ADR 0004](docs/adr/0004-run-settings-belong-to-the-execution-agent.md), [ADR 0006](docs/adr/0006-problem-handling-belongs-to-the-execution-agent.md)). The full table is in [`cross-execute-chef/AGENT.md`](agents/cross-execute-chef/AGENT.md).
-
-| Setting | Default | In short |
-|---|---|---|
-| Parallel entries | 2 | How many Tasks run at once. You are always asked. |
-| Fix attempts | 3 | Fixes per verification point before it stops for you. |
-| Undecided choices | `hands-off` | What happens when the plan leaves something open. |
-| Task merge approval | `hands-off` | Whether each Task merges by itself or waits for you. |
-| Plan merge approval | `hands-on` | Whether you merge the final pull request yourself. |
-| Models | `opus`, effort `medium` | One setting per kind of agent. |
-
-| | `hands-off` | `hands-on` |
-|---|---|---|
-| The work needs a library the plan never mentioned | adds it and lists the choice in its report | stops and asks you |
-| A Task passes its verification | merges into the Plan Branch | opens a pull request for you to merge |
-| The work needs a file outside the Task's file list, or would break a `Permissions` line | stops and asks you | stops and asks you |
-
-## Repo layout
+## Repo Layout
 
 ```
 .
@@ -234,61 +132,6 @@ The playbooks of `/cross-execute`:
 | `task-decompose.md` | Breaking a Task into Actionable Items and placing the Judge runs |
 | `feature.md`, `bug-fix.md`, `refactoring.md`, `prototype.md` | How one Actionable Item is carried out |
 | `new-branch.md`, `merge.md`, `opening-a-pr.md`, `shipping.md` | Everything git |
-
-## Skill catalogue
-
-**The cross skills** (mine)
-
-| Skill | What it does |
-|---|---|
-| [`cross-plan`](skills/cross-plan/SKILL.md) | Turns a request into an approved, verifiable plan with demos and Tasks. Never executes. |
-| [`cross-verification`](skills/cross-verification/SKILL.md) | Creates or extends a project's Verification Layer so it passes only when the plan's final state is reached. |
-| [`cross-execute`](skills/cross-execute/SKILL.md) | Executes a plan or selected Tasks with the cross agents. |
-
-**Interview skills**
-
-| Skill | What it does | From |
-|---|---|---|
-| `grill-what` | Interviews you about what you want and what done means. Never asks how. | mine |
-| `grill-how` | Interviews you about how an already-defined request should be done. Never asks what. | mine |
-| `grill-non-negotiables` | Finds every requirement you will not compromise on and makes each measurable. | mine |
-| `grill-what-with-docs`, `grill-how-with-docs` | The same interviews, also updating the glossary and ADRs as they go. | mine |
-| `grill-with-docs`, `domain-modeling` | A general interview with docs, and glossary and ADR upkeep. | adapted from Matt Pocock |
-| `grilling`, `grill_me` | The base interview skills. | Matt Pocock, unchanged, in [`third-party/matt_pocock`](skills/third-party/matt_pocock) |
-
-**Principles**
-
-Short rules the other skills cite by name. Five are mine:
-
-| Principle | Apply when |
-|---|---|
-| `principle-decompose-tasks` | Work is too large to verify in one pass: break it into modular pieces and mark what can run in parallel. |
-| `principle-extensive-verification` | Changing a Verification Layer: every requirement, rule and example gets its own Check. |
-| `principle-incremental-verification` | Work is built in pieces: every Check runs on its own, and each piece is checked the moment it exists. |
-| `principle-never-weaken-a-check` | About to edit, delete or skip a Check: it may only change when the plan changes the behavior, and only to become stricter. |
-| `principle-prefer-visual-verification` | Verifying user-facing behavior: drive the real surface and capture what the user would see. |
-
-<details>
-<summary>Twenty-four are adapted from pstack</summary>
-
-`principle-attack-the-premise` · `principle-boundary-discipline` · `principle-build-the-lever` · `principle-encode-lessons-in-structure` · `principle-exhaust-the-design-space` · `principle-experience-first` · `principle-explain-the-number` · `principle-fix-root-causes` · `principle-foundational-thinking` · `principle-guard-the-context-window` · `principle-laziness-protocol` · `principle-make-operations-idempotent` · `principle-migrate-callers-then-delete-legacy-apis` · `principle-minimize-reader-load` · `principle-model-the-domain` · `principle-never-block-on-the-human` · `principle-outcome-oriented-execution` · `principle-prove-it-works` · `principle-redesign-from-first-principles` · `principle-separate-before-serializing-shared-state` · `principle-sequence-verifiable-units` · `principle-subtract-before-you-add` · `principle-test-behavior-not-implementation` · `principle-type-system-discipline`
-
-</details>
-
-**Other skills from pstack**
-
-| Skill | What it does | State |
-|---|---|---|
-| `arena` | Several agents attempt the same task; the best is picked and the others' strong parts are grafted in. | pstack's current text, with its [Claude Code sheet](skills/third-party/pstack/claude-code.md) |
-| `architect` | Sketch the shape of a change before writing code. | shortened |
-| `interrogate` | Adversaries try to break a change; only findings proven by a run survive. | adapted |
-| `why` | A cited read on why code works the way it does. | adapted |
-| `tdd` | Failing-test-first, when asked for. | adapted |
-| `in-your-own-words` | Restate the user's goal before acting. | adapted |
-| `create-verification-skill`, `maintain-verification-skill` | Build and maintain a per-project skill that drives the app the way a user does. | adapted |
-| `blast-radius`, `sharpen` | Find what a change could break elsewhere; deepen a task and rewrite its prompt. | unchanged, in [`third-party/pstack`](skills/third-party/pstack) |
-
-Licences for third-party material are in [`skills/third-party/`](skills/third-party).
 
 ## Install
 
@@ -332,6 +175,32 @@ Open decisions are tracked in [`TODO.md`](TODO.md).
 ## Where to read more
 
 - [`GLOSSARY.md`](GLOSSARY.md) defines every term used here, and which words to avoid.
+- The [`docs/`](docs/README.md) folder goes into more detail. **Start with [`workflow.md`](docs/workflow.md)**: it is the guide to using the stack day to day, and the other pages are reference for when you need one part explained.
+
+```
+docs/
+├── README.md               index of everything below
+├── workflow.md          ★  START HERE: how to use the stack, step by step
+├── architecture.md         how the skills, agents and hook fit together
+├── task-life-cycle.md      what happens to one Task, from Sub-plan to merge
+├── judge-decision.md       what each Judge verdict leads to, and when a run stops for you
+├── branches.md             the Plan Branch, the Task Branches and how they merge
+├── execution-settings.md   the settings you choose when a run starts, and their defaults
+├── skill-catalogue.md      every skill in the repo, what it does and where it came from
+└── adr/                    why it works this way (listed below)
+```
+
+| If you want to know | Read |
+|---|---|
+| **How do I use this on my own project?** | [**`workflow.md`**](docs/workflow.md) |
+| How do the pieces fit together? | [`architecture.md`](docs/architecture.md) |
+| What does an agent do with one Task? | [`task-life-cycle.md`](docs/task-life-cycle.md) |
+| What happens when a Check fails? | [`judge-decision.md`](docs/judge-decision.md) |
+| Which branches does a run create? | [`branches.md`](docs/branches.md) |
+| What can I change about a run? | [`execution-settings.md`](docs/execution-settings.md) |
+| Which skill does what? | [`skill-catalogue.md`](docs/skill-catalogue.md) |
+| Why was it built this way? | [`docs/adr/`](docs/adr/), listed below |
+
 - The decision records explain why:
 
 | ADR | Decision |
