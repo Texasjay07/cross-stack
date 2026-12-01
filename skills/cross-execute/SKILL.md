@@ -225,5 +225,5 @@ Read the leaf skill in full whenever you apply one. Each entry says when it appl
 * **`principle-sequence-verifiable-units`**: steps 3.1 and 3.2. Each entry of work ends in a state its verification can check before anything that waits for it starts.
 * **`principle-guard-the-context-window`**: step 3.2. The Execution Agent hands every long piece of work to a fresh agent and keeps only its report.
 * **`principle-separate-before-serializing-shared-state`**: step 3.2. One branch and one worktree per entry of work, and one writer for the shared files.
-* **`principle-never-weaken-a-check`**: steps 2 and 3.2. A failing Check is fixed in the code, never in the Check. Only a Verification Handler changes a Check: when the user decided it is wrong, or, without asking, to point it at code that moved (`moved code` in a verdict), changing nothing it asserts.
+* **`principle-never-weaken-a-check`**: steps 2 and 3.2. A failing Check is fixed in the code, never in the Check. Only a Verification Handler changes a Check: when the user decided it is wrong, or, without asking, to point it at code that moved (`moved code` in a verdict) or to make an unreliable Check reliable (`flaky Check`), changing nothing it asserts.
 * **`principle-never-block-on-the-human`**: step 3.2. An entry that needs the user never stops the entries that do not depend on it.

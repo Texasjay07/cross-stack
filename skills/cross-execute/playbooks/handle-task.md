@@ -59,6 +59,7 @@ For each Actionable Item in the to-do list, from the first to the last, run the 
 5. **At a verification point.** If `task-decompose` gave this item a verification point, run a verification (`./handle-verification.md`, "Run A Verification") on your branch's current commit, then act on the verdict. Ask for no verification where none was planned, except the one that follows a fix and the ones `./refactoring.md` asks for.
    * **Pass**, or **pass with expected failures**: go on to the next item.
    * **A Check cannot find code that moved** (it points at a file your work moved or renamed): spawn a fresh Verification Handler to update only that Check's path to the code, then run a new verification. This counts as one fix attempt.
+   * **A Check is flaky** (it failed one time and passed the other, and the verdict says the Check itself is unreliable): spawn a fresh Verification Handler to make only that Check reliable, then run a new verification. This counts as one fix attempt.
    * **A Check contradicts the plan:** stop and report `needs-human`.
    * **Problem:** run the fix loop below.
 

@@ -11,6 +11,9 @@ cross-execute-sub-chef  may not read, search or edit the Verification Layer, may
                         as arena runners, are held to the same rules, except a judge
                         and a Verification Handler.
 cross-execute-chef      may not edit the Verification Layer and may not run Checks.
+cross-verification-chef inside a worktree under .cross-worktrees/, may edit only the
+                        Verification Layer. Elsewhere it is not limited, since it builds
+                        the layer before the layer's paths are recorded.
 
 Plan files are everything under plan/plan-*. Any other folder named plan is product code.
 
@@ -168,6 +171,14 @@ def main():
     layer, commands = load_layer(root)
     sub_agent = agent == "cross-execute-sub-chef"
     refused = "Refused by the cross-execute guard (ADR 0005): "
+
+    if agent == "cross-verification-chef":
+        target = tool_input.get("file_path") or tool_input.get("notebook_path") or ""
+        if tool in WRITE_TOOLS and target and layer:
+            target = absolute(target, cwd)
+            if target.startswith(os.path.join(root, WORKTREES) + os.sep) and not in_layer(target, layer):
+                deny(refused + "a Verification Handler changes only the Verification Layer, never product code.")
+        return
 
     if tool == "Bash":
         command = tool_input.get("command", "")
