@@ -6,8 +6,6 @@ status: accepted
 
 How a run behaves in general (how many agents work at once, which models they use, how often it retries, when it contacts the user, how it decides an open choice, how it ships) is a Run Setting. Every Execution Agent starts from its default settings, the user may change any of them when starting a run, and the result lives only in that Execution Agent. A plan never holds Run Settings: its Problem Solving Philosophy covers only problems tied to its own work, such as a regression, scope creep or a risky Task. We chose this because the same plan may be run more than once, by different Execution Agents with different budgets and levels of supervision, and each of those runs must be able to behave differently without the plan being rewritten.
 
-# TODO (Permissions / Problem Solving Philosophy, undecided): this ADR assumes the plan keeps a Problem Solving Philosophy. If it is folded into `Permissions`, write a new ADR that supersedes this part, rather than editing this one.
-
 ## Considered Options
 
 - **The plan owns behaviour, the run owns only resources.** `/cross-plan` already questions the user about retries and communication, so nothing would be asked twice, but a cautious or cheap run of an approved plan would require editing the plan.
