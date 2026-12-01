@@ -43,6 +43,7 @@ Keep the sub-agent's id. You may need to resume it later with the user's answer 
 
 1. Run the steps in `./task-decompose.md`. It returns an ordered list of Actionable Items with their verification points.
 2. Add each Actionable Item to the to-do list tool, with its verification point if it has one. Complete them in order.
+3. When the work shows the list is wrong, update it as `./task-decompose.md`, "Changing The List" says.
 
 ### 4. Execute Each Actionable Item
 
@@ -84,7 +85,8 @@ For each Actionable Item in the to-do list, from the first to the last, run the 
    - **Entries:** T<n>: done | needs-human | failed. V<n>: done | needs-human | failed
    - **Branch:** <branch>, merged into <plan branch> at <commit>, or waiting in PR <link>, or not merged
    - **Files changed:** <list>
-   - **Actionable Items:** <one line each: done or needs-human>
+   - **Actionable Items:** <one line each: done or needs-human, then every change made to the list and why>
+   - **Coverage:** <the table from `task-decompose.md` step 5>
    - **Last verdict:** <verbatim>
    - **Choices made:** <each undecided choice you settled, and why>
    - **Notes for road map evolution:** <what was done, what changed, what was left unfinished and why>

@@ -1,10 +1,9 @@
-Ten files still need something from you: six carry a TODO marker or are unfinished, and four have no marker but need an update.
+Nine files still need something from you: five carry a TODO marker or are unfinished, and four have no marker but need an update.
 
 ## Files with a TODO
 
 | File | Decision you need to make |
 |---|---|
-| [task-decompose.md:18](skills/cross-execute/playbooks/task-decompose.md#L18) | "First version". How should a Task be split into Actionable Items, where do the judge runs go (each is now the whole layer), and should anything check that the breakdown covers the whole Sub-plan? |
 | [feature.md:3](skills/cross-execute/playbooks/feature.md#L3) | 1. Keep, reword or drop the "throughput checkpoint", which is about fanning work out to workers. 2. "Commit liberally" versus one commit per Actionable Item: which wins? |
 | [bug-fix.md:3](skills/cross-execute/playbooks/bug-fix.md#L3) | 1. Keep the `why` skill for regression history as is? 2. When a fix starts from a judge's verdict that already names the cause, does it still reproduce the bug first? |
 | [refactoring.md:3](skills/cross-execute/playbooks/refactoring.md#L3) | 1. A refactor asks for two extra judge runs (a "pin" before, a "proof" after). Keep both, or let the planned verification points do that job? 2. A refactor too big for one Actionable Item: split it into more items, or stop for you? |
