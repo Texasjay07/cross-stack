@@ -5,7 +5,7 @@ The Actionable Item adds behavior that does not exist yet.
 
 ## Steps
 
-**You own the design. Plan, review, verify.** You build it yourself; the only helpers you start are the ones `handle-task.md` allows.
+**You own the design. Plan, review, verify.** You build it yourself; the only agents you start are the ones `handle-task.md` allows.
 
 1. Trace the affected subsystem.
 2. `architect` for the shape.
@@ -13,7 +13,7 @@ The Actionable Item adds behavior that does not exist yet.
    - **Blocking first steps.** Gates run before fan-out.
    - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.
    - **Shared mutable state.** Default to splitting the target (the **separate-before-serializing-shared-state** principle skill). Serialize only for real invariants.
-   - **Smallest safe decomposition.** If one worker is best, name why.
+   - **Smallest safe decomposition.** If one agent is best, name why.
 4. Write the code yourself, with a specific scope (file paths, named data shape and its organizing structure per **principle-model-the-domain**, a state machine over scattered booleans, a table/registry over branching, a typed model over repeated shape assumptions, chosen before you write logic, and success criteria).
 When the implementation admits multiple valid shapes (error handling, abstraction layer), delegate via the **arena** skill instead so the runners surface the alternatives and the cross-judge guards the pick. Mandatory: no skip-with-reason escape, and Laziness Protocol does not override it (the gain is review separation, not lines saved). Give each runner its output folder inside your scratch folder.
 Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers on your file list and verify each. A consumer outside it is `needs-human`. Commit liberally.

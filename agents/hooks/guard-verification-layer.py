@@ -7,9 +7,10 @@ Usage, from an agent definition's frontmatter:
 cross-execute-sub-chef  may not read, search or edit the Verification Layer, may not run
                         Checks, and may only edit files under .cross-worktrees/ that are
                         not plan files. Inside a worktree that has a file list, it may only
-                        edit the files on that list. The agents it starts itself, such
-                        as arena runners, are held to the same rules, except a judge
-                        and a Verification Handler.
+                        edit the files on that list.
+cross-runner-chef       an agent an Execution Sub-agent starts for arena or interrogate.
+                        Same rules as cross-execute-sub-chef. Claude Code does not apply
+                        an agent's hook to the agents it starts, so these carry their own.
 cross-execute-chef      may not edit the Verification Layer and may not run Checks.
 cross-verification-chef inside a worktree under .cross-worktrees/, may edit only the
                         Verification Layer. Elsewhere it is not limited, since it builds
@@ -37,6 +38,7 @@ import sys
 
 WORKTREES = ".cross-worktrees"
 EXEMPT_NESTED = {"cross-judge-chef", "cross-verification-chef"}
+SUB_AGENT_RULES = {"cross-execute-sub-chef", "cross-runner-chef"}
 WRITE_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 SEARCH_TOOLS = {"Grep", "Glob"}
 NAME_ONLY_GREP_MODES = {None, "files_with_matches", "count"}
@@ -48,15 +50,41 @@ def deny(reason):
 
 
 def project_root(data):
-    for candidate in (os.environ.get("CLAUDE_PROJECT_DIR"), data.get("cwd"), os.getcwd()):
+    """The project the call is about: found from the path it touches, then from where it runs.
+
+    Claude Code sets CLAUDE_PROJECT_DIR to the folder the session was started in, which may be
+    a subfolder of the project or another project altogether, so it is only the last resort.
+    """
+    tool_input = data.get("tool_input") or {}
+    cwd = data.get("cwd") or os.getcwd()
+    hints = [tool_input.get(key) for key in ("file_path", "notebook_path", "path")]
+    if data.get("tool_name") == "Bash":
+        tokens = re.split(r"[\s=<>|;&()`\"']+", tool_input.get("command", ""))
+        hints += [token for token in tokens if token.startswith(("/", "~"))]
+    candidates = [absolute(hint, cwd) for hint in hints if hint]
+    candidates += [cwd, os.environ.get("CLAUDE_PROJECT_DIR"), os.getcwd()]
+    marker = os.sep + WORKTREES + os.sep
+    for candidate in candidates:
         if not candidate:
             continue
         candidate = os.path.normpath(os.path.abspath(candidate))
-        marker = os.sep + WORKTREES + os.sep
         if marker in candidate + os.sep:
             return (candidate + os.sep).split(marker)[0]
-        return candidate
-    return os.getcwd()
+        found = holds_plans(candidate)
+        if found:
+            return found
+    return os.path.normpath(os.path.abspath(os.environ.get("CLAUDE_PROJECT_DIR") or cwd))
+
+
+def holds_plans(folder):
+    """The nearest folder at or above this one that holds plan/plan-*, or None."""
+    while True:
+        if glob.glob(os.path.join(folder, "plan", "plan-*")):
+            return folder
+        parent = os.path.dirname(folder)
+        if parent == folder:
+            return None
+        folder = parent
 
 
 def load_layer(root):
@@ -162,14 +190,14 @@ def main():
         # A judge or a Verification Handler is governed by its own definition. So is anything
         # the Execution Agent starts. Any other agent an Execution Sub-agent starts, such as
         # an arena runner, is held to the Execution Sub-agent's rules.
-        if agent != "cross-execute-sub-chef" or nested in EXEMPT_NESTED:
+        if agent not in SUB_AGENT_RULES or nested in EXEMPT_NESTED:
             return
     tool = data.get("tool_name", "")
     tool_input = data.get("tool_input") or {}
     cwd = data.get("cwd") or os.getcwd()
     root = project_root(data)
     layer, commands = load_layer(root)
-    sub_agent = agent == "cross-execute-sub-chef"
+    sub_agent = agent in SUB_AGENT_RULES
     refused = "Refused by the cross-execute guard (ADR 0005): "
 
     if agent == "cross-verification-chef":

@@ -4,7 +4,7 @@
 
 >Note: the `task id` has the form `<plan-id>.<n>`. The `status` options are the same as in `templates/plan.md`.
 
-**dependencies**: <list task-ids>
+**depends-on:** <list task-ids>
 
 
 ## Goal
@@ -27,6 +27,7 @@
 
 
 ## Final State
+<description>
 
 ### Final Verification
 - <spec> or <rule> or <demo> etc.
@@ -43,6 +44,8 @@
 
 
 ## How 
+- <item> or <specification> or <rule> etc.
+- ...
 
 ### How out of scope
 - <item> or <specification> or <rule> etc.

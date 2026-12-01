@@ -15,6 +15,6 @@ During `/cross-execute`, the agents that write product code never read or edit t
 ## Consequences
 
 - Execution Sub-agents work without tests. They may run the app and use throwaway scripts that are never committed, and they learn whether their work is correct only from a judge's verdict.
-- A Task whose breakdown includes a change to the layer needs one more agent, which counts toward the agent cap.
+- A Task whose breakdown includes a change to the layer needs one more agent, which does not count toward `Parallel entries`.
 - The hook only works in Claude Code and only once the project folder is trusted. In other tools the written rules are the only guard.
 - Extends ADR 0001 (Checks written red-first from the plan) and ADR 0003 (a fresh judge runs every verification).

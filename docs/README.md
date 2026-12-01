@@ -1,20 +1,32 @@
 
 # Docs
 
+**Start with [Workflow](workflow.md).** It follows one change from idea to merged pull request. The other pages explain one part each.
+
 ### Table Of Contents:
-* [Workflow](docs/workflow.md)
-* [Architecture](docs/architecture.md)
-* [Sub-Processes](#sub-processes)
+* [Workflow](workflow.md): using the stack, step by step
+* [Using It](#using-it)
+* [How It Works](#how-it-works)
 * [Git Integration](#git-integration)
-* [Skill Catalogue](docs/skill-catalogue.md)
+* [Settings](#settings)
+* [Skill Catalogue](skill-catalogue.md)
 
+## Using It
+* [Picking A Skill](picking-a-skill.md)
+* [When It Stops And Asks You](when-it-asks-you.md)
+* [What Ends Up On Disk](plan-files.md)
 
-## Sub-Processes
-* [Task Life Cycle](docs/task-life-cycle.md)
-* [A Judge's Verdict](docs/judge-decision.md)
+## How It Works
+* [Architecture](architecture.md)
+* [Task Life Cycle](task-life-cycle.md)
+* [A Judge's Verdict](judge-decision.md)
 
 ## Git Integration
-* [Branches](docs/branches.md)
+* [Branches](branches.md)
 
 ## Settings
-* [Execution Settings](docs/execution-settings.md)
+* [Execution Settings](execution-settings.md)
+
+## Why It Works This Way
+* [Decision records](adr/)
+* [Glossary](../GLOSSARY.md)

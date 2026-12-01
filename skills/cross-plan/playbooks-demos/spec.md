@@ -28,7 +28,7 @@
    ## Not shown in the demo
    - <anything the attached demo cannot show or had to fake>
    ```
-2. Write each behavior, rule and example so that an executor could turn it directly into a test. Avoid vague words like "fast", "nice" or "correct" unless they are defined.
+2. Write each behavior, rule and example so that a Verification Handler could turn it directly into a Check. Avoid vague words like "fast", "nice" or "correct" unless they are defined.
 3. When the spec is attached to another demo, fill in `Not shown in the demo` with everything that demo cannot show. When the spec is the demo itself, write `n/a` there.
 4. Check that every behavior described in `what` so far appears in `Behaviors`, `Rules` or `Examples`.
 

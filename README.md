@@ -24,11 +24,12 @@ flowchart TD
     P --> PF[("plan/plan-7.md<br/>one Sub-plan and demos per Task")]
     PF --> X["/cross-execute"]
     subgraph run [One run of /cross-execute]
-        V["Build the Verification Layer<br/>(runs /cross-verification)"] --> Q[Create the Execution Queue]
+        B[Create the Plan Branch] --> V["Build the Verification Layer on it<br/>(runs /cross-verification)"]
+        V --> Q[Create the Execution Queue]
         Q --> T[Run every Task on its own branch,<br/>each verified by a Judge before it merges]
         T --> FV[Final verification of the whole plan]
     end
-    X --> V
+    X --> B
     FV --> PR([One pull request for you to approve])
 ```
 
@@ -66,7 +67,7 @@ flowchart TD
     EA --> FJ[Judge<br/>final verification]
     S1 --> J1[Judge]
     S1 --> VH1[Verification Handler]
-    S1 --> H1[arena or interrogate helpers]
+    S1 --> H1[arena or interrogate runners]
     S2 --> J2[Judge]
 ```
 
@@ -74,6 +75,7 @@ flowchart TD
 |---|---|---|---|---|
 | **Execution Agent** | [`cross-execute-chef`](agents/cross-execute-chef/AGENT.md) | never | never | never |
 | **Execution Sub-agent** | [`cross-execute-sub-chef`](agents/cross-execute-sub-chef/AGENT.md) | yes, in its own files only | never, and never reads them | never |
+| An `arena` or `interrogate` agent a Sub-agent starts | [`cross-runner-chef`](agents/cross-runner-chef/AGENT.md) | only in a scratch folder | never, and never reads them | never |
 | **Judge** | [`cross-judge-chef`](agents/cross-judge-chef/AGENT.md) | never | yes | never |
 | **Verification Handler** | [`cross-verification-chef`](agents/cross-verification-chef/AGENT.md) | never | yes | yes, never by weakening one |
 
@@ -85,15 +87,14 @@ The Execution Agent first writes down everything the run will do and what each e
 
 | id | label | covers | waits for | run by |
 |----|-------|--------|-----------|--------|
-| E1 | | create the Plan Branch | | sub-agent |
-| T1 | task | Task 7.1 | E1 | sub-agent |
+| T1 | task | Task 7.1 | | sub-agent |
 | V1 | verification | Checks of Task 7.1 | T1 | with T1 |
-| T2 | task | Task 7.2 | E1 | sub-agent |
+| T2 | task | Task 7.2 | | sub-agent |
 | V2 | verification | Checks of Task 7.2 | T2 | with T2 |
 | T3 | task | Task 7.3 | V1, V2 | sub-agent |
 | V3 | verification | Checks of Task 7.3 | T3 | with T3 |
 | V4 | verification | every Task in the run | V3 | judge |
-| E2 | | ship the run | V4 | sub-agent |
+| E1 | | ship the run | V4 | sub-agent |
 
 ## Repo Layout
 
@@ -105,11 +106,13 @@ The Execution Agent first writes down everything the run will do and what each e
 ├── agents/
 │   ├── cross-execute-chef/         Execution Agent, and the default Run Settings
 │   ├── cross-execute-sub-chef/     Execution Sub-agent
+│   ├── cross-runner-chef/          arena and interrogate agents a Sub-agent starts
 │   ├── cross-judge-chef/           Judge
 │   ├── cross-verification-chef/    Verification Handler
 │   └── hooks/
 │       └── guard-verification-layer.py   keeps each agent inside its role
-├── docs/adr/                       six decision records: why it works this way
+├── docs/                           the guides and diagrams, starting at workflow.md
+│   └── adr/                        six decision records: why it works this way
 └── skills/
     ├── cross-plan/                 plan a request
     │   ├── templates/              plan, Sub-plan and demo-playbook templates
@@ -150,7 +153,7 @@ done
 
 ```sh
 mkdir -p ~/.claude/agents ~/.claude/hooks
-for a in cross-execute-chef cross-execute-sub-chef cross-judge-chef cross-verification-chef; do
+for a in cross-execute-chef cross-execute-sub-chef cross-runner-chef cross-judge-chef cross-verification-chef; do
   ln -sf "$PWD/agents/$a/AGENT.md" ~/.claude/agents/$a.md
 done
 ln -sf "$PWD/agents/hooks/guard-verification-layer.py" ~/.claude/hooks/cross-guard-verification-layer.py
@@ -165,7 +168,7 @@ Then, in the project you want to change: `/cross-plan`, and once the plan is app
 This is a work in progress.
 
 - `/cross-execute` has not yet been run end to end on a real plan. The hook has been tested with sample calls only.
-- It is unconfirmed whether Claude Code applies a sub-agent's hook to the agents that sub-agent starts, such as `arena` runners. Until a real run shows it, those are bound by written rules only.
+- Claude Code does not apply a sub-agent's hook to the agents that sub-agent starts (tested on 2.1.197), so `arena` and `interrogate` agents are started as `cross-runner-chef`, which carries the hook itself. Agents starting agents three levels deep, the frontmatter hooks and the hook's `agent_type` input were confirmed by the same test.
 - [`merge.md`](skills/cross-execute/playbooks/merge.md) is a first adaptation of pstack's merge-conflict rules and has not been reviewed.
 - `architect` is a two-line version of pstack's skill, and `interrogate` is behind pstack's current one.
 - `skills/cross-mode/SKILL.md` is empty.
@@ -181,7 +184,10 @@ Open decisions are tracked in [`TODO.md`](TODO.md).
 docs/
 ├── README.md               index of everything below
 ├── workflow.md          ★  START HERE: how to use the stack, step by step
-├── architecture.md         how the skills, agents and hook fit together
+├── picking-a-skill.md      which skill to type in which situation
+├── when-it-asks-you.md     every moment a run stops for you, and where your answer leads
+├── plan-files.md           every file the stack writes in your project, and who reads it
+├── architecture.md         the skills, the agents and who may touch what
 ├── task-life-cycle.md      what happens to one Task, from Sub-plan to merge
 ├── judge-decision.md       what each Judge verdict leads to, and when a run stops for you
 ├── branches.md             the Plan Branch, the Task Branches and how they merge
@@ -193,6 +199,9 @@ docs/
 | If you want to know | Read |
 |---|---|
 | **How do I use this on my own project?** | [**`workflow.md`**](docs/workflow.md) |
+| Which skill do I type? | [`picking-a-skill.md`](docs/picking-a-skill.md) |
+| When will it stop and ask me something? | [`when-it-asks-you.md`](docs/when-it-asks-you.md) |
+| What are all these files in `plan/`? | [`plan-files.md`](docs/plan-files.md) |
 | How do the pieces fit together? | [`architecture.md`](docs/architecture.md) |
 | What does an agent do with one Task? | [`task-life-cycle.md`](docs/task-life-cycle.md) |
 | What happens when a Check fails? | [`judge-decision.md`](docs/judge-decision.md) |

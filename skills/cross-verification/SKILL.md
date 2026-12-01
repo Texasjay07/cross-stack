@@ -138,7 +138,7 @@ Return a summary with exactly these parts and nothing else:
 1. The command that runs the whole layer, and the command for each Task's Checks.
 2. The path to the Coverage Map.
 3. The Checks added, altered and removed, each with its `final verification` item.
-4. The red-first result: existing and guard Checks passing, other new Checks failing for the right reason.
+4. The red-first result, one line per Check: name · `existing`, `guard` or `new` · `pass` or `fail`.
 5. Any judge dispute still open, with the judge's reason.
 
 ## Principles

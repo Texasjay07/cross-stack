@@ -42,15 +42,15 @@ The judge replies with exactly this:
 
 For the Execution Agent.
 
-The only such entry is the final verification: every other verification is run `with` its entry of work (`./handle-task.md`).
+The only such entry in the queue is the final verification: every other verification is run `with` its entry of work (`./handle-task.md`). The Execution Agent also follows these steps when `SKILL.md` step 3.2.4 asks for a fresh judge for an entry.
 
 1. **Run A Verification**, as above.
 2. **Save the verdict** as `plan/plan-<id>/verdicts/<entry id>.md`.
 3. **Pass:** mark the entry `done`.
 4. **A Check contradicts the plan:** mark the entry `needs-human` and write its record (`SKILL.md` step 3.2).
-5. **A Check is flaky:** start a fresh Verification Handler (`cross-verification-chef`) to make only that Check reliable, then run a new verification for the same entry. This counts as one fix attempt.
+5. **A Check is flaky, or cannot find code that moved:** start a fresh Verification Handler (`cross-verification-chef`) to make only that Check reliable, or to update only that Check's path to the code, then run a new verification for the same entry. This counts as one fix attempt.
 6. **Problem:** run the fix loop. It adds no Queue Entry: this entry stays `running`.
-   1. Spawn a fresh Execution Sub-agent with `./handle-task.md`, the verdict, verbatim, as its instructions in place of a Sub-plan, the plan paths and a fix branch named `cross/plan-<id>-fix-<attempt>`. Write its file list from the files the verdict names. It fixes the problem with `./bug-fix.md`, and merges only after its own verification passed.
+   1. Spawn a fresh Execution Sub-agent with `./handle-task.md`, the verdict, verbatim, as its instructions in place of a Sub-plan, the plan paths and a fix branch named `cross/plan-<id>-fix-<attempt>`. Write its file list from the files the verdict names. It fixes the problem with `./bug-fix.md`, and merges only after its own verification passed. It has no `with` entry: its own verification is `./handle-task.md` step 5.2, and it merges as `hands-off`, whatever `Task merge approval` says.
    2. When it reports that its fix is merged, run a new verification for the same entry.
    3. Repeat up to the fix attempts in the Run Settings. When they run out, mark the entry `needs-human` and write its record.
 

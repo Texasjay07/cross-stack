@@ -13,8 +13,28 @@ The file that fully describes one Task, stored at `plan/plan-<id>/task-<n>.md` a
 _Avoid_: task file, task plan
 
 **Demo**:
-A file that shows the intended final behavior of a plan or `Task`, always paired with a `.spec.md` for anything it cannot show.
+A file that shows the intended final behavior of a plan or `Task`, paired with a `.spec.md` for anything it cannot show. When no visual format is practical, the `.spec.md` alone is the `Demo`.
 _Avoid_: mockup, demo object
+
+**Final State**:
+The description of what is true once a plan or `Task` is finished.
+_Avoid_: end state, target state
+
+**Final Verification**:
+The list, under a plan's or `Sub-plan`'s `Final State`, of every `Demo`, rule and spec that must hold for it to count as finished.
+_Avoid_: acceptance criteria, verification layer (that is the runnable `Checks`)
+
+**Current Delta**:
+The difference between the project as it is now and the `Final State`, listed as what must be added, changed or removed.
+_Avoid_: gap, diff
+
+**Road Map**:
+The table in a plan that lists every `Task` with its `Sub-plan`, `File Scope`, the `Tasks` it waits for and whether it may run in parallel.
+_Avoid_: task list, breakdown
+
+**File Scope**:
+The exact files one `Task` may create, change or delete, recorded only in the plan's `Road Map`.
+_Avoid_: file list (that is a `Queue Entry`'s copy of it), allowed files
 
 **Demo Playbook**:
 The instructions for creating and showing one format of `Demo`, kept in `playbooks-demos/`.

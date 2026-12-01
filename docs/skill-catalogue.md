@@ -5,9 +5,9 @@
 
 | Skill | What it does |
 |---|---|
-| [`cross-plan`](skills/cross-plan/SKILL.md) | Turns a request into an approved, verifiable plan with demos and Tasks. Never executes. |
-| [`cross-verification`](skills/cross-verification/SKILL.md) | Creates or extends a project's Verification Layer so it passes only when the plan's final state is reached. |
-| [`cross-execute`](skills/cross-execute/SKILL.md) | Executes a plan or selected Tasks with the cross agents. |
+| [`cross-plan`](../skills/cross-plan/SKILL.md) | Turns a request into an approved, verifiable plan with demos and Tasks. Never executes. |
+| [`cross-verification`](../skills/cross-verification/SKILL.md) | Creates or extends a project's Verification Layer so it passes only when the plan's final state is reached. |
+| [`cross-execute`](../skills/cross-execute/SKILL.md) | Executes a plan or selected Tasks with the cross agents. |
 
 **Interview skills**
 
@@ -18,7 +18,7 @@
 | `grill-non-negotiables` | Finds every requirement you will not compromise on and makes each measurable. | mine |
 | `grill-what-with-docs`, `grill-how-with-docs` | The same interviews, also updating the glossary and ADRs as they go. | mine |
 | `grill-with-docs`, `domain-modeling` | A general interview with docs, and glossary and ADR upkeep. | adapted from Matt Pocock |
-| `grilling`, `grill_me` | The base interview skills. | Matt Pocock, unchanged, in [`third-party/matt_pocock`](skills/third-party/matt_pocock) |
+| `grilling`, `grill_me` | The base interview skills. | Matt Pocock, unchanged, in [`third-party/matt_pocock`](../skills/third-party/matt_pocock) |
 
 **Principles**
 
@@ -43,13 +43,13 @@ Short rules the other skills cite by name. Five are mine:
 
 | Skill | What it does | State |
 |---|---|---|
-| `arena` | Several agents attempt the same task; the best is picked and the others' strong parts are grafted in. | pstack's current text, with its [Claude Code sheet](skills/third-party/pstack/claude-code.md) |
+| `arena` | Several agents attempt the same task; the best is picked and the others' strong parts are grafted in. | pstack's current text, with its [Claude Code sheet](../skills/third-party/pstack/claude-code.md) |
 | `architect` | Sketch the shape of a change before writing code. | shortened |
 | `interrogate` | Adversaries try to break a change; only findings proven by a run survive. | adapted |
 | `why` | A cited read on why code works the way it does. | adapted |
 | `tdd` | Failing-test-first, when asked for. | adapted |
 | `in-your-own-words` | Restate the user's goal before acting. | adapted |
 | `create-verification-skill`, `maintain-verification-skill` | Build and maintain a per-project skill that drives the app the way a user does. | adapted |
-| `blast-radius`, `sharpen` | Find what a change could break elsewhere; deepen a task and rewrite its prompt. | unchanged, in [`third-party/pstack`](skills/third-party/pstack) |
+| `blast-radius`, `sharpen` | Find what a change could break elsewhere; deepen a task and rewrite its prompt. | unchanged, in [`third-party/pstack`](../skills/third-party/pstack) |
 
-Licences for third-party material are in [`skills/third-party/`](skills/third-party).
+Licences for third-party material are in [`skills/third-party/`](../skills/third-party).

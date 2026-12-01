@@ -8,14 +8,14 @@ disable-model-invocation: true
 
 ## Goal
 
-Turn the user's request into a plan that an executor agent with no other context can carry out and verify. First define exactly `what` the user wants and show it as approved demos, then define `how` to close the gap between the current state of the project and that final state.
+Turn the user's request into a plan that an Execution Agent with no other context can carry out and verify. First define exactly `what` the user wants and show it as approved demos, then define `how` to close the gap between the current state of the project and that final state.
 
 ## Non-Negotiables
 
 * **What before how.** Never decide `how` until `what` is defined, demoed and approved.
 * **Always record why.** Store why the user wants this, why this result, and why this approach in the plan's `why` field. They guide later decisions and verification.
 * **Prefer visual demos.** Strongly prefer visual demos. Only use a spec-only demo when every visual playbook is impractical.
-* **Everything is verifiable.** Every requirement is backed by a demo, a rule or a spec that an executor can check.
+* **Everything is verifiable.** Every requirement is backed by a demo, a rule or a spec that a Judge can check.
 * **Modular `Tasks`.** Break the work into `Tasks` that can each be worked on and tested separately, with their own definition of done.
 * **The user approves.** The user approves every demo, the `Task` breakdown, every `Task`, and the final plan. Ask the user whenever a decision about `what` or `how` needs to be made.
 * **Never execute.** This skill ends at an approved plan. It never starts carrying the plan out.
@@ -33,6 +33,8 @@ project_root_folder/plan/
     ├── task-<n>.md                   ← one Sub-plan per Task (from ./templates/sub-plan.md)
     └── task-<n>-demos/               ← that Task's demos
 ```
+
+`<nn>` is a two-digit number starting at `01`, counted separately in each demos folder.
 
 ## 0. Setup
 
@@ -100,21 +102,21 @@ STEPS:
 
 Repeat steps 1–4 of 1.3 until the user says they are satisfied with the demo. Then move on to step 1.4.
 
-### 1.4. Build Out The Verification Layer
+### 1.4. Build Out The Final Verification
 
 GOALS:
-* Create a robust, detailed definition of the verification layer that will be used to determine when the request is completed.
+* Create a robust, detailed `final verification` list that will be used to determine when the request is completed.
 * Define explicit rules and the explicit, detailed functionality that must be met.
 * Identify all explicit, detailed requirements for what must be done.
 * Fill in the `final state` field and the `final verification` sub-field of the plan created in step 0.
 * Complete the "why this result" part of the `why` field of the plan created in step 0.
 * Optional: Add any scope restrictions identified in this section to the `out of scope` field in the plan created in step 0.
 * Optional: Add any explicit permissions, or restrictions of permissions, that the user mentions about how the code may be edited to the `permissions` field in the plan created in step 0.
-* All specifications and demos an executor agent needs to build a substantial verification layer for the plan are in the plan document, the demos, or other linked files.
+* All specifications and demos a Verification Handler needs to build a substantial Verification Layer for the plan are in the plan document, the demos, or other linked files.
 
 STEPS:
 0. **Review the notes in the `final state` field and the `final verification` sub-field of the plan template.**
-1. Add the path to every demo finalized in step 1.3 to the `final verification` list in the plan created in step 0. With each path, include a 1 to 2 sentence description of what the demo shows.
+1. Add the path to every demo finalized in step 1.3 to the `final verification` list in the plan created in step 0. With each path, include a 1 to 2 sentence description of what the demo shows and the name of the demo playbook that made it.
 2. Add all rules and specifications known so far that must be met for the request to be completed to the `final verification` list.
 3. Fill in the `final state` field of the plan created in step 0 with a description.
 
@@ -150,7 +152,7 @@ GOALS:
 STEPS:
 0. **Review the notes in the `how` field of the plan template.**
 1. **Determine `how` to close the delta.** Run the **`/grill-how-with-docs`** skill to get specifications for how the user wants to update the code base to reach the intended final result. Input all known information about `what` the plan must do, the current delta, and every `how` item marked `(from initial request)`. Add the output list of specs to the `how` list in the plan created in step 0, and the reasons the user gives to the "why this approach" part of the `why` field.
-2. If the returned list has any **What changes**, go back to step 1 and apply them through `/grill-what` and the 1.3 revision loop. Then redo step 2 for anything the change affects, before continuing.
+2. If the returned list has any **What changes**, go back to section 1 (Define The `What`) and apply them through `/grill-what` and the 1.3 revision loop. Then redo section 2 (Identify The Delta) for anything the change affects, before continuing.
 
 ### 3.2. Interrogate For Non-Negotiables
 
@@ -168,7 +170,7 @@ STEPS:
 
 GOALS:
 * Break the plan down into modular `Tasks` that can each be worked on and tested separately.
-* Create a `Sub-plan` file for every `Task`, with its own demos, verification layer, file scope and task scope.
+* Create a `Sub-plan` file for every `Task`, with its own demos, `final verification` and task scope. A `Task`'s file scope is recorded only in the plan's `road map`.
 * Identify which `Tasks` must run in sequence and which can run in parallel.
 * Fill in the `road map` field of the plan created in step 0.
 * Every item in the plan's `current delta` and `final verification` is covered by at least one `Task`.
@@ -180,12 +182,12 @@ STEPS:
 ### 4.1. Break Down Into Tasks
 
 GOALS:
-* Propose a list of `Tasks` that together close the full `current delta` and meet the full `final verification` layer.
+* Propose a list of `Tasks` that together close the full `current delta` and meet the full `final verification`.
 
 STEPS:
 0. **Review the `goal`, `final state`, `final verification`, `current delta` and `how` fields of the plan created in step 0.**
 1. Propose a list of `Tasks`. Give each one a title and a one-sentence goal. Every `Task` must follow these rules:
-   * **Own tests.** The `Task` has its own tests. A `Task` may depend on the functionality of another `Task`, but if two `Tasks` would use the exact same tests, merge them into one `Task`.
+   * **Own Checks.** The `Task` has its own Checks. A `Task` may depend on the functionality of another `Task`, but if two `Tasks` would use the exact same Checks, merge them into one `Task`.
    * **Own demo.** The `Task` has at least one demo. If a visual demo is impractical, a spec file counts as the demo.
    * **File scope.** The `Task` lists the exact files it is allowed to create, change or delete. A `Task` that changes something other code uses (renaming, moving or changing a function, a file or a setting) also updates every place that uses it, and those places are part of its file scope.
    * **Task scope.** The `Task` states what is and is not included in it, and what it means for it to be done.
@@ -214,7 +216,7 @@ STEPS:
 
 GOALS:
 * Every `Task` has a complete `Sub-plan` and demos that the user is satisfied with.
-* Each `Sub-plan` stands on its own for an executor agent and does not contradict the plan created in step 0.
+* Each `Sub-plan` stands on its own for an Execution Sub-agent and does not contradict the plan created in step 0.
 
 STEPS:
 For each `Task`, in id order:
@@ -226,7 +228,7 @@ For each `Task`, in id order:
    * `how`: only the plan's `how` items that apply to this `Task`.
    * `permissions`: inherited from the plan, unless this `Task` narrows them.
 3. **Grill only the gaps.** Do not ask the user about anything already decided in steps 1–3. For decisions that are new to this `Task`, run **`/grill-what`** (for what the `Task` must do and show) and **`/grill-how`** (for how it should be done). Add the answers to the `Sub-plan`.
-4. Create the `Task`'s demos by following steps 1.2 and 1.4 at the scope of this `Task`. Store them in `project_root_folder/plan/plan-<id>/task-<n>-demos/`, and add each demo's path and a 1 to 2 sentence description to the `Sub-plan`'s `final verification` list.
+4. Create the `Task`'s demos by following steps 1.2 and 1.4 at the scope of this `Task`. Store them in `project_root_folder/plan/plan-<id>/task-<n>-demos/`, and add each demo's path, a 1 to 2 sentence description and the name of the demo playbook that made it to the `Sub-plan`'s `final verification` list.
 5. Show the user the `Task`'s demos and run the 1.3 revision loop on them until the user says they are satisfied.
 6. Set the `Sub-plan`'s `status` to `draft`.
 
@@ -238,8 +240,8 @@ GOALS:
 
 STEPS:
 1. **Check coverage.** Confirm that every item in the plan's `current delta` and `final verification` is covered by at least one `Task`. Show the user anything uncovered, and add or update `Tasks` (back to 4.1) until everything is covered.
-2. In the `road map` field of the plan created in step 0, list every `Task` with its id, title, `Sub-plan` path, file scope, `depends-on` and whether it can run in parallel.
-3. Leave `road map evolution` empty. It is a log that the executor adds to if the road map changes during execution.
+2. In the `road map` field of the plan created in step 0, add one row to the table for every `Task`: its id, title, `Sub-plan` path, file scope, `depends-on` and whether it can run in parallel.
+3. Leave `road map evolution` empty. It is a log that the Execution Agent adds to if the road map changes during execution.
 
 ## 5. Define The Permissions
 
@@ -260,7 +262,7 @@ GOALS:
 STEPS:
 0. **Review the notes in the `permissions` field of the plan template.**
 1. Read the plan's `current delta`, the `road map`, every `Sub-plan`, and the code they touch. Identify risk areas. For example: files in many `Tasks`' file scopes, code with no tests, external services or APIs, data migrations, destructive operations, and `Tasks` with many dependents.
-2. Turn each risk area into a question for step 5.2, with a suggested rule. For example: "`Task` 7.3 runs a data migration. Should the executor always stop and ask before running it?" **Do not record the risks themselves in the plan.** They only shape the questions.
+2. Turn each risk area into a question for step 5.2, with a suggested rule. For example: "`Task` 7.3 runs a data migration. Should the Execution Sub-agent always stop and ask before running it?" **Do not record the risks themselves in the plan.** They only shape the questions.
 
 ### 5.2. Interrogate For Rules
 
@@ -275,7 +277,7 @@ STEPS:
 ### 5.3. Record The Permissions
 
 GOALS:
-* The `permissions` field is complete and readable by an executor agent with no other context.
+* The `permissions` field is complete and readable by an Execution Sub-agent with no other context.
 
 STEPS:
 1. In the `permissions` field of the plan created in step 0, write one entry per rule from step 5.2, in the user's words.
@@ -343,9 +345,9 @@ STEPS:
 ### 6.5. Final Approval
 
 GOALS:
-* The user has explicitly approved the whole plan, and the executor can start from it.
+* The user has explicitly approved the whole plan, and the Execution Agent can start from it.
 
 STEPS:
 1. **Explicitly ask the user if they approve the whole plan.** If not, ask what should change and follow step 6.4.
 2. Once the user approves, set the `status` of the plan created in step 0 and of every `Sub-plan` to `approved`.
-3. Tell the user the path to the plan, and that it is ready for an executor. **Do not start executing the plan.**
+3. Tell the user the path to the plan, and that it is ready for `/cross-execute`. **Do not start executing the plan.**

@@ -13,6 +13,6 @@ During `/cross-execute`, every run of Checks is carried out by a fresh judge age
 
 ## Consequences
 
-- Every verification costs an extra agent, which counts toward the run's agent cap.
+- Every verification costs an extra agent, which does not count toward `Parallel entries`.
 - The agent doing the work depends on the quality of the judge's diagnosis, since it cannot look at the failing Check itself.
 - The judge must be given facts and paths only, never an explanation from the agent whose work it grades.

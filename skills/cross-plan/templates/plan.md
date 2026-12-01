@@ -12,8 +12,8 @@
 * `draft`: the plan is done being written, but has not been approved to be acted upon yet.
 * `approved`: the plan has been approved and may be acted upon.
 * `in progress`: one or more agents (or a person) are currently working to fulfill the plan. 
-* `paused`: the plan was previously `in progress`, however, progress has put been put on hold for the time being. The plan has had some work towards it, but is not complete and is not currently being worked on.
-* `done`: the plan has been fully executed and approved by the user as being completed either meaning that all of the requirements have successfully been met.
+* `paused`: the plan was previously `in progress`, however, progress has been put on hold for the time being. The plan has had some work towards it, but is not complete and is not currently being worked on.
+* `done`: the plan has been fully executed and approved by the user as being completed, meaning that all of the requirements have successfully been met.
 * `discarded`: the plan is no longer wanted. All progress towards the plan, user or agent wise should be halted and not resumed.
 
 ## Goal
@@ -31,12 +31,12 @@
 ## Out of scope
 - <item>
 
->Note: the out of scope section contains things that are out of scope of this plan. This can include things like files that it can't edit files, It can't read as well as things that are not part of the tasks things that are not part of the plan decisions that are not part of the plan, etc.
+>Note: the out of scope section contains things that are out of scope of this plan. This can include files that may not be edited or read, work that is not part of any `Task`, and decisions that are not part of the plan.
 
 ## Permissions
 - <description> or <rule>
 
->Note: the `permissions` field is optional. It covers only how the code may be edited: which files may be changed, what kinds of change are allowed, installing dependencies, destructive edits and similar. Record a permission here only if the user explicitly forbids something (for example a file that must not be changed) or explicitly allows something an executor would normally have to ask for. Each entry is a plain sentence in the user's words, and every entry is a hard rule for the executor. Anything not listed here is an undecided choice, handled by the Execution Agent's `Undecided choices` Run Setting. How work is shipped (commits, branches, pushing, PRs) and how a run handles problems never go here: they belong to the Execution Agent.
+>Note: the `permissions` field is optional. It covers only how the code may be edited: which files may be changed, what kinds of change are allowed, installing dependencies, destructive edits and similar. Record a permission here only if the user explicitly forbids something (for example a file that must not be changed) or explicitly allows something an Execution Sub-agent would normally have to ask for. Each entry is a plain sentence in the user's words, and every entry is a hard rule for every agent in the run. Anything not listed here is an undecided choice, handled by the Execution Agent's `Undecided choices` Run Setting. How work is shipped (commits, branches, pushing, PRs) and how a run handles problems never go here: they belong to the Execution Agent.
 
 
 
@@ -55,7 +55,7 @@
 ## Current Delta
 - <difference> or <image> or <video> or <path> or <code_segment> etc.
 
-> Note: the `current delta` field contains a list of evidence and descriptions and links to how and where the code base in its current state needs to change to match the intended outcome of the plan defined by the `final state` and `final verification` layer and `goal`.
+> Note: the `current delta` field contains a list of evidence and descriptions and links to how and where the code base in its current state needs to change to match the intended outcome of the plan defined by the `final state`, `final verification` and `goal`.
 
 
 
@@ -64,8 +64,16 @@
 - <item> or <specification> or <rule> etc.
 - ...
 
+> Note: the `how` field contains a list of the specific requirements, directions and methods the user wants for closing the `current delta`. Items copied from the request before step 3 are marked `(from initial request)`. Each `how` non-negotiable is listed with its **Verify by**.
+
 
 
 ## Road Map
+
+| id | Title | Sub-plan | File scope | depends-on | Parallel |
+|----|-------|----------|------------|------------|----------|
+| <plan-id>.<n> | <title> | `plan/plan-<id>/task-<n>.md` | <paths, folders or globs, separated by `<br>`> | <task ids, or empty> | <yes or no> |
+
+> Note: the `road map` field has one row per `Task`. `File scope` lists the exact files the `Task` may create, change or delete, each relative to the project root, and is the only place a `Task`'s file scope is recorded. `Parallel` is `yes` when the `Task` may run at the same time as every `Task` it does not wait for.
 
 ### Road map evolution

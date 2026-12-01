@@ -5,7 +5,7 @@ The Actionable Item corrects behavior that is wrong: something the Sub-plan says
 
 ## Steps
 
-**You own this task. Plan, review, verify.** Do the investigation and the fix yourself; the only helpers you start are the ones `handle-task.md` allows. You never read the Checks, so work from the item or the judge's verdict.
+**You own this task. Plan, review, verify.** Do the investigation and the fix yourself; the only agents you start are the ones `handle-task.md` allows. You never read the Checks, so work from the item or the judge's verdict.
 
 Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspenders that "might help" is a hypothesis, not a fix. It does not ship. When evidence refutes a hypothesis, revert what it motivated. The smallest change the evidence justifies ships, nothing more.
 

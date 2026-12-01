@@ -1,7 +1,7 @@
 
 ## Settings for a run
 
-The plan says what to build. How a run behaves is chosen when it starts and belongs to the Execution Agent, so the same plan can be run cautiously or freely without rewriting it ([ADR 0004](docs/adr/0004-run-settings-belong-to-the-execution-agent.md), [ADR 0006](docs/adr/0006-problem-handling-belongs-to-the-execution-agent.md)). The full table is in [`cross-execute-chef/AGENT.md`](agents/cross-execute-chef/AGENT.md).
+The plan says what to build. How a run behaves is chosen when it starts and belongs to the Execution Agent, so the same plan can be run cautiously or freely without rewriting it ([ADR 0004](adr/0004-run-settings-belong-to-the-execution-agent.md), [ADR 0006](adr/0006-problem-handling-belongs-to-the-execution-agent.md)). The full table is in [`cross-execute-chef/AGENT.md`](../agents/cross-execute-chef/AGENT.md).
 
 | Setting | Default | In short |
 |---|---|---|
