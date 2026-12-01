@@ -107,7 +107,7 @@ GOALS:
 STEPS:
 For each Check, in to-do order:
 1. Take its `final verification` item and re-read the spec row or demo it comes from.
-2. Write or change the Check in the project's existing framework, folder layout and naming. Assert what a user can observe (`principle-test-behavior-not-implementation`). For a visual Check, drive the real app through the demo's flow with the project's verify skill and capture at the demo's points (`principle-prefer-visual-verification`).
+2. Write or change the Check in the project's existing framework, folder layout and naming. Assert what a user can observe (`principle-test-behavior-not-implementation`), and reach the code through stable entry points, such as running the app, calling its CLI or HTTP endpoints, or importing from the package's public entry, never through an internal file path unless there is no other way, so that moving or renaming files rarely breaks a Check. For a visual Check, drive the real app through the demo's flow with the project's verify skill and capture at the demo's points (`principle-prefer-visual-verification`).
 3. Make the Check write its Evidence to `<evidence folder>/plan-<id>/<task-n or plan>/<check>/`.
 4. Run that Check on its own (`principle-incremental-verification`). Confirm it fails, and that the failure message names the missing behavior. For a guard Check, confirm it passes now, then confirm it would fail by breaking the item in a scratch copy, never in the project. If it errors or fails for another reason, fix the Check, never by weakening it.
 5. Record it in the Coverage Map: item, Check, run command, Evidence location, status (`new`, `guard`, `existing-cited`, `altered` or `removed`).

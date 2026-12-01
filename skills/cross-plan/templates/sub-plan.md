@@ -21,7 +21,7 @@
 - <item>
 
 ## Permissions
-
+# TODO (Permissions / Problem Solving Philosophy, undecided): should each entry become `allowed`, `forbidden` or `ask first`, matching the plan's `Permissions`?
 
 
 ## Final State

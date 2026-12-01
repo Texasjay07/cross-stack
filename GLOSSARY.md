@@ -57,19 +57,23 @@ The list of everything one run of a plan will carry out, where each entry names 
 _Avoid_: execution stream, workstream, lane, track
 
 **Queue Entry**:
-One element of an `Execution Queue`: a whole `Task`, a `Check` run, plan-level work or utility work.
-_Avoid_: stream entry, step, queue task, queue item
+One element of an `Execution Queue`: a whole `Task`, a run of `Checks`, a piece of work the plan asks for outside any `Task`, or any other action the run needs.
+_Avoid_: stream entry, step, queue task, queue item, execution item, action item
 
 **Entry Label**:
-The single tag a `Queue Entry` may carry to name its kind of work: `plan`, `task`, `verification` or `utility`.
-_Avoid_: global (use `plan`), local (use `task`), tag, category
+The single tag a `Queue Entry` may carry to name its kind of work: `task` for one `Task`, `verification` for a run of `Checks` that edits nothing, or `plan` for work that only makes sense at the scale of the whole plan and could not have been part of any `Task`. An entry that fits none of them carries no label.
+_Avoid_: global (use `plan`), local (use `task`), utility, tag, category
 
 **Actionable Item**:
-One concrete piece of work that a `Queue Entry` is broken into just before it is carried out, smaller than a `Task`.
+One concrete piece of work that a `Queue Entry` is broken into just before it is carried out, smaller than a `Task`. It has one outcome and is, ideally, a modular piece of code that could be tested on its own.
 _Avoid_: to-do, todo, sub-task, step
 
+**Handler Playbook**:
+The fixed method for carrying out every `Queue Entry` that has a given `Entry Label`. It is never chosen: the label decides.
+_Avoid_: label playbook, entry handler
+
 **Execution Playbook**:
-A pre-set method for breaking one kind of `Queue Entry` into `Actionable Items`, kept in the folder for its `Entry Label` and chosen by its `When To Use` section.
+A pre-set method for carrying out one `Actionable Item`, chosen by its `When To Use` section.
 _Avoid_: entry playbook, task playbook, verification playbook (these collide with `/cross-verification`'s own playbooks)
 
 **Execution Agent**:
@@ -77,12 +81,16 @@ The agent that runs one plan's execution: it works through the `Execution Queue`
 _Avoid_: execute agent, orchestrator, stream coordinator
 
 **Execution Sub-agent**:
-An agent spawned by the `Execution Agent` to carry out one `task` entry together with its `verification` entry.
-_Avoid_: execute sub-agent, stream agent, worker
+An agent spawned by the `Execution Agent` to carry out one `Queue Entry` of work, together with the `verification` entry that directly follows it, if there is one. It never sees the `Verification Layer`.
+_Avoid_: execute sub-agent, stream agent, worker, helper
 
 **Judge**:
-A fresh agent that knows nothing of the reasoning of the agent whose work it examines. It runs `Checks` or reviews coverage and reports a verdict, and never changes what it examines.
+A fresh agent that knows nothing of the reasoning of the agent whose work it examines. It may read everything, runs `Checks` or reviews coverage, and reports a verdict. It never changes what it examines.
 _Avoid_: reviewer, verifier, grader
+
+**Verification Handler**:
+The only kind of agent allowed to change the `Verification Layer`. It never changes product code.
+_Avoid_: verification agent, verification handler agent, test writer
 
 **Run Settings**:
 The settings one `Execution Agent` runs with: which agents do the work, how many at once, how the run behaves when it is stuck, and how it ships. Each `Execution Agent` starts from its defaults and holds any changes the user asked for. They are never part of the plan.
@@ -91,3 +99,22 @@ _Avoid_: agent and autonomy settings, settings block, config
 **Problem Solving Philosophy**:
 A plan's rules for handling problems tied to its own work, such as regressions, scope creep or a risky `Task`. How a run behaves in general when it is stuck (retries, when to contact the user, undecided choices) belongs to the `Run Settings`.
 _Avoid_: Emergency Strategy
+# TODO (Permissions / Problem Solving Philosophy, undecided): if this is folded into `Permissions` (`allowed` / `forbidden` / `ask first`), remove this term and redefine `Permissions` here.
+
+**Plan Branch**:
+The one branch that collects all the work of one run of a plan, started from the branch the user was on.
+_Avoid_: feature branch, integration branch, run branch
+
+**Task Branch**:
+The branch one `Task` is built on, started from the `Plan Branch` and merged back into it only after that `Task`'s own verification has passed.
+_Avoid_: entry branch, work branch
+
+## Relationships
+
+Which work is merged where:
+
+```
+Actionable Item → never merged on its own: it is one commit on its Task Branch.
+Task            → its Task Branch is merged into the Plan Branch.
+Plan Branch     → goes into the branch the run started from, through one pull request at the end.
+```

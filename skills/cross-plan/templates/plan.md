@@ -36,7 +36,7 @@
 ## Permissions
 - <description> or <rule>
 
->Note: the `permissions` field is optional. It covers only how the code may be edited: which files may be changed, what kinds of change are allowed, installing dependencies, destructive edits and similar. Record a permission here only if the user explicitly forbids something (for example a file that must not be changed) or explicitly allows something an executor would normally have to ask for. Anything not listed falls back to the executor's default. How work is shipped (commits, branches, pushing, PRs) never goes here: it is a Run Setting that belongs to the Execution Agent.
+>Note: the `permissions` field is optional. It covers only how the code may be edited: which files may be changed, what kinds of change are allowed, installing dependencies, destructive edits and similar. Record a permission here only if the user explicitly forbids something (for example a file that must not be changed) or explicitly allows something an executor would normally have to ask for. Anything not listed falls back to the executor's default. # TODO (Permissions / Problem Solving Philosophy, undecided): no "executor's default" exists. Proposed: "Anything not listed here is an undecided choice, handled under the Run Settings. Claude Code's own settings still apply." Also: should each entry become `allowed`, `forbidden` or `ask first`? How work is shipped (commits, branches, pushing, PRs) never goes here: it is a Run Setting that belongs to the Execution Agent.
 
 
 
@@ -73,9 +73,11 @@
 
 
 ## Problem Solving Philosophy
-- <category>: <rule> or `use the executor's default`
+- <category>: <rule> or `no rule`
 - Task <task id>: <rule>
 - ...
 
->Note: the `problem solving philosophy` field contains the user's rules for handling problems tied to this plan's own work. It has one entry for each category asked about in step 5 (regression, demo can't be reached or looks wrong, scope creep, permissions), plus any rule for a risky part of the work. If the user had no preference, the entry says `use the executor's default`. The defaults themselves are not defined here. How a run behaves in general (how often it retries, when it contacts the user, how it decides an open choice) never goes here: those are Run Settings that belong to the Execution Agent. Rules apply to the whole plan unless they start with a `Task` id, in which case they apply only to that `Task`.
+>Note: the `problem solving philosophy` field contains the user's rules for handling problems tied to this plan's own work. It has one entry for each category asked about in step 5 (regression, demo can't be reached or looks wrong, scope creep, permissions), plus any rule for a risky part of the work. If the user had no preference, the entry says `no rule`, and the problem is handled under the Run Settings. How a run behaves in general (how often it retries, when it contacts the user, how it decides an open choice) never goes here: those are Run Settings that belong to the Execution Agent. Rules apply to the whole plan unless they start with a `Task` id, in which case they apply only to that `Task`.
+
+# TODO (Permissions / Problem Solving Philosophy, undecided): keep this section, or drop it and fold its rules into `Permissions` as `allowed` / `forbidden` / `ask first` entries? It overlaps with `Permissions` (its "permissions" category), with the executor's fix loop (regressions), with `Out of scope` and file scopes (scope creep), and with the Run Settings (its `no rule` entries).
 

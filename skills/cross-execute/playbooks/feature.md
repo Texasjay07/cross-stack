@@ -1,6 +1,17 @@
 ### Feature
 
-**You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
+# TODO (G, adapting the pstack method, undecided):
+# 1. `architect` (steps 2 and 4) can start an `arena` of agents for a large or contested design, but an Execution Sub-agent may only start one judge or Verification Handler at a time. Keep `architect` without `arena`, drop it, or design yourself?
+# 2. The throughput checkpoint (step 3) is about fanning work out to workers, but the sub-agent starts no helpers. Keep it, reword it for one agent, or drop it?
+# 3. "Commit liberally" (step 4) and "small, ordered commits" (step 6) clash with `handle-task.md` step 4.4, one commit per Actionable Item. Which wins?
+# 4. "Port shared-primitive improvements to all consumers" (step 4) can need files outside the entry's file list, which the hook now refuses. Drop it, or turn it into "report it"?
+
+## When To Use
+The Actionable Item adds behavior that does not exist yet.
+
+## Steps
+
+**You own the design. Plan, review, verify.** You build it yourself; you start no helpers.
 
 1. Trace the affected subsystem.
 2. `architect` for the shape.
@@ -9,18 +20,12 @@
    - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.
    - **Shared mutable state.** Default to splitting the target (the **separate-before-serializing-shared-state** principle skill). Serialize only for real invariants.
    - **Smallest safe decomposition.** If one worker is best, name why.
-... # TODO
-4. Delegate code-writing to a subagent using your configured feature model (default `claude-opus-5-5-xhigh-fast`) with a specific scope (file paths, named data shape and its organizing structure per **principle-model-the-domain**, a state machine over scattered booleans, a table/registry over branching, a typed model over repeated shape assumptions, chosen before the delegate writes logic, and success criteria). Pick each subagent's reasoning level for the job, per the Subagents section. When the implementation admits multiple valid shapes (error handling, abstraction layer, test structure), delegate via the **arena** skill instead so the runners surface the alternatives and the cross-judge guards the pick. Mandatory: no skip-with-reason escape, and Laziness Protocol does not override it (the gain is review separation, not lines saved). A subagent forbidden to spawn satisfies this by owning the diff directly with the same review separation. No "standing by" reply that waits on a nested agent. Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
-... # TODO
-5. Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass. Flag it.
-6. Rebase into small, ordered commits. Stack follow-ups.
+4. Write the code yourself, with a specific scope (file paths, named data shape and its organizing structure per **principle-model-the-domain**, a state machine over scattered booleans, a table/registry over branching, a typed model over repeated shape assumptions, chosen before you write logic, and success criteria).
+When the implementation admits multiple valid shapes (error handling, abstraction layer), choose by the Run Settings' rule for undecided choices and note the choice in your report.
+Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
+5. Verify on the matching surface by running the app or a throwaway script. This is not proof: the next judge's verdict is. "Inconclusive" or wrong-surface is not a pass. Flag it.
+6. Keep small, ordered commits.
    Use the **sequence-verifiable-units** principle skill, building, verifying, and committing each small unit before the next.
-7. If the design is contested, `interrogate` before shipping.
-... # TODO
-8. Run **Opening a PR**.
-... # TODO
+7. If the design is contested, settle it by the Run Settings' rule for undecided choices and note it in your report.
 
-Code-coupled work (one feature, one migration) goes to a single owner with the checkpoint inline. That owner fans out internally after the blocking phase. Parent-level fan-out is for slices that produce independent artifacts (audits, cross-subsystem investigations, competing experiments). Rewrite the checkpoint at phase boundaries. Spawn a fresh owner rather than chaining interrupts.
-... # TODO
-
-**Reply:** what you built, what you chose and why, the throughput checkpoint, open decisions. Tables for design alternatives.
+**Report**, in the notes for `road map evolution` (`handle-task.md` step 5.4): what you built, what you chose and why, the throughput checkpoint, open decisions. Tables for design alternatives.

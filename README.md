@@ -34,6 +34,8 @@ the following principles and other skills are adapted from pstack:
 * `arena`
 * `why`
 * `tdd`
+* `interrogate`
+* `in-your-own-words`
 
 my own principles:
 * `principle-decompose-tasks`

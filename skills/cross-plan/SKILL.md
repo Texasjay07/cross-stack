@@ -187,7 +187,7 @@ STEPS:
 1. Propose a list of `Tasks`. Give each one a title and a one-sentence goal. Every `Task` must follow these rules:
    * **Own tests.** The `Task` has its own tests. A `Task` may depend on the functionality of another `Task`, but if two `Tasks` would use the exact same tests, merge them into one `Task`.
    * **Own demo.** The `Task` has at least one demo. If a visual demo is impractical, a spec file counts as the demo.
-   * **File scope.** The `Task` lists the exact files it is allowed to create, change or delete.
+   * **File scope.** The `Task` lists the exact files it is allowed to create, change or delete. A `Task` that changes something other code uses (renaming, moving or changing a function, a file or a setting) also updates every place that uses it, and those places are part of its file scope.
    * **Task scope.** The `Task` states what is and is not included in it, and what it means for it to be done.
 2. Give each `Task` an id of the form `<plan-id>.<n>` (for example `7.1`, `7.2`), numbered in the order the `Tasks` were created.
 
@@ -197,8 +197,8 @@ GOALS:
 * Know, for every `Task`, which other `Tasks` must finish before it can start.
 
 STEPS:
-1. For every pair of `Tasks`, mark them as **sequential** if their file scopes overlap or if one depends on the functionality the other adds.
-2. Mark every other pair as **parallel**. `Tasks` can only run in parallel if they change none of the same files and neither depends on the other's changes.
+1. For every pair of `Tasks`, mark them as **sequential** if their file scopes overlap, if one depends on the functionality the other adds, or if both add the same name, such as a route, a migration number or a setting key.
+2. Mark every other pair as **parallel**. `Tasks` can only run in parallel if they change none of the same files, neither depends on the other's changes, and neither adds a name the other also adds.
 3. Record each `Task`'s `depends-on` list (the ids of the `Tasks` it must wait for).
 
 ### 4.3. Approve The Breakdown
@@ -243,11 +243,13 @@ STEPS:
 
 ## 5. Define The Problem Solving Philosophy
 
+# TODO (Permissions / Problem Solving Philosophy, undecided): keep this step, or turn it into "Define The Permissions"? Proposed: keep finding risk areas (step 5.1), and for each one ask the user `allowed`, `forbidden` or `ask first`, writing the answer into `Permissions`. The four categories in step 5.2 would then go: regressions through the executor's fix loop, an unreachable demo and scope creep always `needs-human`, and permissions into `Permissions` itself.
+
 GOALS:
 * Fill in the `problem solving philosophy` field of the plan created in step 0.
 * Record the user's rules for handling problems tied to this plan's own work, such as a regression, a demo that can't be reached, a fix that needs files outside a `Task`'s scope, or a risky `Task`.
 * Do **not** ask about how a run behaves in general: how often it retries, when it contacts the user, or how it decides an open choice. Those are Run Settings.
-* Every category in step 5.2 has either a rule from the user or the explicit line `use the executor's default`.
+* Every category in step 5.2 has either a rule from the user or the explicit line `no rule`.
 * Do **not** define the defaults themselves, and do not try to cover every possible situation.
 * Optional: Add any scope restrictions identified in this section to the `out of scope` field in the plan created in step 0.
 * Optional: Add any explicit permissions, or restrictions of permissions, that the user mentions about how the code may be edited to the `permissions` field in the plan created in step 0.
@@ -274,8 +276,9 @@ STEPS:
    * **Regression:** what to do when a previous `Task`'s tests or demos break.
    * **Demo can't be reached or looks wrong:** what to do when the final state seems impossible, or a demo itself seems mistaken.
    * **Scope creep:** what to do when a fix needs files outside a `Task`'s file scope.
-   * **Permissions:** installing dependencies, network access, destructive commands, and similar. Never shipping.
-2. If the user has no preference for a category, record `use the executor's default` for it. Do not invent a rule.
+   * **Permissions:** what the plan's work may change, such as installing dependencies or deleting files. Never shipping, and never what Claude Code's own settings control, such as network access or which commands may run.
+     # TODO (Permissions / Problem Solving Philosophy, undecided): whether this category stays here or moves into `Permissions` itself (see the TODO under step 5).
+2. If the user has no preference for a category, record `no rule` for it. Do not invent a rule.
 3. Rules apply to the whole plan by default. Only create a rule for a single `Task` if the user explicitly asks for one.
 
 ### 5.3. Record The Philosophy
