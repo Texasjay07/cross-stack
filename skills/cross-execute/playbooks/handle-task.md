@@ -48,20 +48,27 @@ Keep the sub-agent's id. You may need to resume it later with the user's answer 
 
 For each Actionable Item in the to-do list, from the first to the last, run the following steps:
 
-1. **An item that changes the Verification Layer.** If `task-decompose` marked the item as changing the Verification Layer, do not do it yourself. Spawn a fresh Verification Handler (`cross-verification-chef`). Its brief holds the goal, the paths to the plan and the Sub-plan, the item, the worktree path, and that it was started inside a Task. Wait for its reply, then go to step 4.5. It commits its own change and replies with only its commit and one of `done`, `already covered` or `stopped`.
+1. **An item that changes the Verification Layer.** If `task-decompose` marked the item as changing the Verification Layer, do not do it yourself. Spawn a fresh Verification Handler (`cross-verification-chef`). Its brief holds the goal, the paths to the plan and the Sub-plan, the item, the worktree path, and that it was started inside a Task. Wait for its reply. It commits its own change and replies with only its commit and one of `done`, `already covered` or `stopped`. On `stopped`, stop and report `needs-human`. Otherwise go to step 4.5.
 2. **Read** the `When To Use` section of each Execution Playbook in this folder: `./feature.md`, `./bug-fix.md`, `./refactoring.md` and `./prototype.md`.
 3. **Match the item with a playbook.**
    * If exactly one fits, run its steps for this item.
    * If several fit, pick the most specific: `bug-fix`, then `refactoring`, then `feature`. Use `prototype` only when the item is a decision, not a change.
    * If none fits, carry out the item directly, following the Sub-plan.
 4. **Commit** the item as one small commit in your worktree: `<type>(<task id>): <what the item did>`, with `type` one of `feat`, `fix`, `refactor` or `chore`. Never commit scratch files.
-5. **At a verification point.** If `task-decompose` gave this item a verification point, run a verification (`./handle-verification.md`, "Run A Verification") on your branch's current commit, then act on the verdict:
+5. **At a verification point.** If `task-decompose` gave this item a verification point, run a verification (`./handle-verification.md`, "Run A Verification") on your branch's current commit, then act on the verdict. Ask for no verification where none was planned, except the one that follows a fix.
    * **Pass**, or **pass with expected failures**: go on to the next item.
-   * **A Check cannot find code that moved** (it points at a file your work moved or renamed): spawn a fresh Verification Handler to update only that Check's path to the code, then run a new verification.
+   * **A Check cannot find code that moved** (it points at a file your work moved or renamed): spawn a fresh Verification Handler to update only that Check's path to the code, then run a new verification. This counts as one fix attempt.
    * **A Check contradicts the plan:** stop and report `needs-human`.
-   * **Problem:** fix it with `./bug-fix.md`, working only from the verdict, commit the fix, and run a new verification. Repeat up to the fix attempts in your brief. When they run out, stop and report `needs-human`.
+   * **Problem:** run the fix loop below.
 
-   # TODO: temporary version of this step, agreed for now so the playbook works end to end. Revisit later and make the handling of verification points inside a Task more sophisticated.
+   **The fix loop.** A verification point gets the fix attempts in your brief in total, whatever problems its verdicts report. One attempt is one fix followed by one new verification.
+   1. **Fix** the problem with `./bug-fix.md`, working only from the verdict, and commit the fix.
+   2. **Run a new verification** and compare its verdict with the one before it.
+      * Pass: go on to the next item.
+      * Fewer failures, or a different problem: the fix helped. Keep it.
+      * The same failures: the fix did not help. Undo it with `git revert` before the next attempt.
+   3. **Never try the same thing twice.** Keep one line per attempt: what you changed, why, and what the judge then observed. Every new attempt must differ from all of them in the cause it addresses or in its approach. When patching has not worked, redesigning the Actionable Item with `architect` is a different approach.
+   4. **When the attempts run out**, or nothing is left to try that differs, stop the Task: report `needs-human` with the lines from step 3 as "What was tried", and start no later item.
 
 ### 5. Wrap Up
 

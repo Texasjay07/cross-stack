@@ -1,10 +1,9 @@
-Eleven files still need something from you: seven carry a TODO marker or are unfinished, and four have no marker but need an update.
+Ten files still need something from you: six carry a TODO marker or are unfinished, and four have no marker but need an update.
 
 ## Files with a TODO
 
 | File | Decision you need to make |
 |---|---|
-| [handle-task.md:64](skills/cross-execute/playbooks/handle-task.md#L64) | Step 4.5 is a "temporary version". What should happen at a verification point inside a Task, beyond the current "pass → go on, problem → fix up to `Fix attempts`"? |
 | [task-decompose.md:18](skills/cross-execute/playbooks/task-decompose.md#L18) | "First version". How should a Task be split into Actionable Items, where do the judge runs go (each is now the whole layer), and should anything check that the breakdown covers the whole Sub-plan? |
 | [feature.md:3](skills/cross-execute/playbooks/feature.md#L3) | 1. Keep, reword or drop the "throughput checkpoint", which is about fanning work out to workers. 2. "Commit liberally" versus one commit per Actionable Item: which wins? |
 | [bug-fix.md:3](skills/cross-execute/playbooks/bug-fix.md#L3) | 1. Keep the `why` skill for regression history as is? 2. When a fix starts from a judge's verdict that already names the cause, does it still reproduce the bug first? |

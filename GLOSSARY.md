@@ -88,6 +88,10 @@ _Avoid_: execute sub-agent, stream agent, worker, helper
 A fresh agent that knows nothing of the reasoning of the agent whose work it examines. It may read everything, runs `Checks` or reviews coverage, and reports a verdict. It never changes what it examines.
 _Avoid_: reviewer, verifier, grader
 
+**Verification Point**:
+A moment in the work on a `Queue Entry` at which a `Judge` is asked for a verdict on what exists so far. Where the points fall is decided when the entry is broken into `Actionable Items`, and the last one, at the end of the entry, excuses nothing.
+_Avoid_: checkpoint, test run
+
 **Verification Handler**:
 The only kind of agent allowed to change the `Verification Layer`. It never changes product code.
 _Avoid_: verification agent, verification handler agent, test writer
