@@ -7,7 +7,7 @@ Step 3 of `./handle-task.md`, every time an entry of work is broken into Actiona
 ## Steps
 
 1. **Read** the Sub-plan's `How`, `Current Delta` and `Final Verification`, and the code in its file scope (`principle-decompose-tasks`). If the `How` cannot be followed as written, or the work is far larger than the Sub-plan describes, stop and report `needs-human`: the run never changes the plan.
-2. **Break the Task into Actionable Items.** Each has one outcome and is, ideally, a modular piece of code that could be tested on its own. It is one commit, and something you can see working by running the app or a throwaway script. Give each:
+2. **Break the Task into Actionable Items.** Each has one outcome and is, ideally, a modular piece of code that could be tested on its own. It is one small commit or a few, and something you can see working by running the app or a throwaway script. Give each:
    * its outcome, in one sentence;
    * the files it touches, all inside the Task's file scope;
    * a mark if it changes the Verification Layer, such as a fixture the Sub-plan's `How` asks for. `./handle-task.md` step 4.1 hands such an item to a Verification Handler.

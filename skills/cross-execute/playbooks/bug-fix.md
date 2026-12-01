@@ -1,9 +1,5 @@
 ### Bug fix
 
-# TODO (G, adapting the pstack method, undecided):
-# 1. The **why** skill (step 2) reads regression history. Keep it as is?
-# 2. This playbook is also the fix loop for a failed verdict (`handle-task.md` step 4.5). Should a fix from a verdict skip step 1 (reproduce), since the judge already named the cause with file and line?
-
 ## When To Use
 The Actionable Item corrects behavior that is wrong: something the Sub-plan says is broken, or a failure that a judge's verdict marked `problem`.
 

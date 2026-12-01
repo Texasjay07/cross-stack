@@ -7,7 +7,9 @@ Usage, from an agent definition's frontmatter:
 cross-execute-sub-chef  may not read, search or edit the Verification Layer, may not run
                         Checks, and may only edit files under .cross-worktrees/ that are
                         not plan files. Inside a worktree that has a file list, it may only
-                        edit the files on that list.
+                        edit the files on that list. The agents it starts itself, such
+                        as arena runners, are held to the same rules, except a judge
+                        and a Verification Handler.
 cross-execute-chef      may not edit the Verification Layer and may not run Checks.
 
 Plan files are everything under plan/plan-*. Any other folder named plan is product code.
@@ -31,6 +33,7 @@ import re
 import sys
 
 WORKTREES = ".cross-worktrees"
+EXEMPT_NESTED = {"cross-judge-chef", "cross-verification-chef"}
 WRITE_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 SEARCH_TOOLS = {"Grep", "Glob"}
 NAME_ONLY_GREP_MODES = {None, "files_with_matches", "count"}
@@ -151,8 +154,13 @@ def main():
         return
     agent = sys.argv[1]
     data = json.load(sys.stdin)
-    if data.get("agent_type") and data["agent_type"] != agent:
-        return  # a nested agent's call, governed by its own definition
+    nested = data.get("agent_type")
+    if nested and nested != agent:
+        # A judge or a Verification Handler is governed by its own definition. So is anything
+        # the Execution Agent starts. Any other agent an Execution Sub-agent starts, such as
+        # an arena runner, is held to the Execution Sub-agent's rules.
+        if agent != "cross-execute-sub-chef" or nested in EXEMPT_NESTED:
+            return
     tool = data.get("tool_name", "")
     tool_input = data.get("tool_input") or {}
     cwd = data.get("cwd") or os.getcwd()

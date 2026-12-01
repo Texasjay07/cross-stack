@@ -1,13 +1,9 @@
-Nine files still need something from you: five carry a TODO marker or are unfinished, and four have no marker but need an update.
+Five files still need something from you: one carries a TODO marker, and four have no marker but need an update.
 
 ## Files with a TODO
 
 | File | Decision you need to make |
 |---|---|
-| [feature.md:3](skills/cross-execute/playbooks/feature.md#L3) | 1. Keep, reword or drop the "throughput checkpoint", which is about fanning work out to workers. 2. "Commit liberally" versus one commit per Actionable Item: which wins? |
-| [bug-fix.md:3](skills/cross-execute/playbooks/bug-fix.md#L3) | 1. Keep the `why` skill for regression history as is? 2. When a fix starts from a judge's verdict that already names the cause, does it still reproduce the bug first? |
-| [refactoring.md:3](skills/cross-execute/playbooks/refactoring.md#L3) | 1. A refactor asks for two extra judge runs (a "pin" before, a "proof" after). Keep both, or let the planned verification points do that job? 2. A refactor too big for one Actionable Item: split it into more items, or stop for you? |
-| [prototype.md:3](skills/cross-execute/playbooks/prototype.md#L3) | 1. After a prototype picks a direction, is the real build simply the next Actionable Item, and who adds it? 2. In hands-off, how far may it go inventing variations nobody reviews? 3. Is web access for gathering references allowed by default, or a `Permissions` matter? |
 | [arena/SKILL.md](skills/arena/SKILL.md#L17) | Seven bare `... # TODO` lines (17, 19, 24, 31, 36, 43, 50), one in each phase. Each marks a spot where text is missing; you need to say what goes there, or delete the markers. |
 
 ## Files with no TODO marker that still need an update

@@ -117,7 +117,7 @@ _Avoid_: entry branch, work branch
 Which work is merged where:
 
 ```
-Actionable Item → never merged on its own: it is one commit on its Task Branch.
+Actionable Item → never merged on its own: it is one or a few small commits on its Task Branch.
 Task            → its Task Branch is merged into the Plan Branch.
 Plan Branch     → goes into the branch the run started from, through one pull request at the end.
 ```

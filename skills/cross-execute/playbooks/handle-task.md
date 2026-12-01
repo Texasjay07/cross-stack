@@ -14,7 +14,7 @@ This playbook contains the universal steps that are always run for every Task th
 * **Stay inside your worktree and your Task.** Never edit files outside the Sub-plan's file scope, `out of scope` or `Permissions`. Never write the plan, Sub-plan or queue files: put what they need in your report.
   The hook enforces part of this: you may edit files only under `.cross-worktrees/`, and never the plan files. The Sub-plan's file scope and writes made through shell commands are not enforced.
   When the work needs a file outside that file scope, or cannot be done without breaking a line of `Permissions` or `out of scope`, stop and report `needs-human`, whatever the Run Settings say.
-* **One helper at a time.** You may run one judge (`cross-judge-chef`) or one Verification Handler (`cross-verification-chef`) at a time, and you wait for it. The only other agents you may start are those of one `arena` at a time, when an Execution Playbook's `architect` step calls for one, and never while a judge or Verification Handler of yours is running.
+* **One helper at a time.** You may run one judge (`cross-judge-chef`) or one Verification Handler (`cross-verification-chef`) at a time, and you wait for it. The only other agents you may start are those of one `arena` or one `interrogate` at a time, when an Execution Playbook calls for one, and never while a judge or Verification Handler of yours is running.
   This keeps two judges from running Checks over each other in the same worktree. Your helpers do not count toward `Parallel entries`.
 * **Indicate when a user is needed.** When you need the user, stop and report `needs-human`.
 * **Undecided choices** follow the Run Settings in your brief. Anything the work needs that `Permissions` do not mention, such as adding a library, deleting a file your own work created or a design choice, is an undecided choice. With `hands-off`, pick the option closest to the plan and or sub-plans, and list it under "Choices made" in your report. With `hands-on`, stop and report `needs-human`.
@@ -55,8 +55,8 @@ For each Actionable Item in the to-do list, from the first to the last, run the 
    * If exactly one fits, run its steps for this item.
    * If several fit, pick the most specific: `bug-fix`, then `refactoring`, then `feature`. Use `prototype` only when the item is a decision, not a change.
    * If none fits, carry out the item directly, following the Sub-plan.
-4. **Commit** the item as one small commit in your worktree: `<type>(<task id>): <what the item did>`, with `type` one of `feat`, `fix`, `refactor` or `chore`. Never commit scratch files.
-5. **At a verification point.** If `task-decompose` gave this item a verification point, run a verification (`./handle-verification.md`, "Run A Verification") on your branch's current commit, then act on the verdict. Ask for no verification where none was planned, except the one that follows a fix.
+4. **Commit** the item as small, ordered commits in your worktree. You may commit freely while building and tidy the commits afterwards, but never rewrite a commit a judge has verified. Each is `<type>(<task id>): <what it did>`, with `type` one of `feat`, `fix`, `refactor` or `chore`. Never commit scratch files.
+5. **At a verification point.** If `task-decompose` gave this item a verification point, run a verification (`./handle-verification.md`, "Run A Verification") on your branch's current commit, then act on the verdict. Ask for no verification where none was planned, except the one that follows a fix and the ones `./refactoring.md` asks for.
    * **Pass**, or **pass with expected failures**: go on to the next item.
    * **A Check cannot find code that moved** (it points at a file your work moved or renamed): spawn a fresh Verification Handler to update only that Check's path to the code, then run a new verification. This counts as one fix attempt.
    * **A Check contradicts the plan:** stop and report `needs-human`.
