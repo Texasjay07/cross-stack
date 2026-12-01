@@ -1,10 +1,8 @@
 ### Refactoring
 
 # TODO (G, adapting the pstack method, undecided):
-# 1. `architect` (step 3) can start an `arena` of agents, but an Execution Sub-agent may only start one judge or Verification Handler at a time. Keep `architect` without `arena`, drop it, or design the shape yourself?
-# 2. The pin (step 1) and the proof (step 6) each cost a judge run per refactoring item, on top of the verification points `task-decompose` plans. Keep both, or let the planned verification points do this job?
-# 3. "Large or cross-cutting structural work does not fit in one Actionable Item: note it in your report." Then what happens to it: split into more items by `task-decompose`, or `needs-human`?
-# 4. "Migrate every caller" (step 5) can need files outside the entry's file list, which the hook now refuses. `/cross-plan` now puts every caller in the Task's file scope; is that enough?
+# 1. The pin (step 1) and the proof (step 6) each cost a judge run per refactoring item, on top of the verification points `task-decompose` plans. Keep both, or let the planned verification points do this job?
+# 2. "Large or cross-cutting structural work does not fit in one Actionable Item: note it in your report." Then what happens to it: split into more items by `task-decompose`, or `needs-human`?
 
 ## When To Use
 The Actionable Item changes the structure of code without changing its behavior.
@@ -19,7 +17,7 @@ If the cleanup reveals a missing feature or a real bug, split it out and ship th
 2. Name the structure the code is missing per **principle-model-the-domain**. Boring code stays when the shape is already clear and local. The reshape must delete branches or invalid states, not add indirection.
 3. Name the target shape. State what the module layout, types, and call graph should be if built today (**principle-foundational-thinking**, **principle-redesign-from-first-principles**). If the target crosses a function boundary, run the **architect** skill for the shape before the move.
 4. Subtract before you add. Delete dead code, collapse one-caller wrappers, drop redundant validators, and remove orphan references before introducing the new shape (**principle-subtract-before-you-add**). The smallest change that reaches the target shape ships (**principle-laziness-protocol**). A speculative cleanup that "might help" gets reverted.
-5. Move in small behavior-preserving steps, each keeping the pin green. For API reshapes, migrate every caller and delete the old API in the same wave (**principle-migrate-callers-then-delete-legacy-apis**). No compatibility shims, no parallel old-and-new paths. Spot-check every rename against the actual files. Renames silently miss usages in strings, prose, and back-references. Make the mechanical edits yourself, with a specific scope (file paths, the names being moved, the behavior to hold).
+5. Move in small behavior-preserving steps, each keeping the pin green. For API reshapes, migrate every caller and delete the old API in the same wave (**principle-migrate-callers-then-delete-legacy-apis**). A caller outside your file list is `needs-human`. No compatibility shims, no parallel old-and-new paths. Spot-check every rename against the actual files. Renames silently miss usages in strings, prose, and back-references. Make the mechanical edits yourself, with a specific scope (file paths, the names being moved, the behavior to hold).
 6. Prove behavior is unchanged on the real artifact, not "it compiles" (**principle-prove-it-works**). For larger reshapes, run an equivalence check: a script that diffs old-vs-new outputs, a recorded baseline replayed against the new code, or a smoke run on the matching surface. Then get a judge's verdict: every Check that passed in the pin still passes.
 7. Confirm the change is worth keeping. The success measure is reduced reader load (**principle-minimize-reader-load**). If the diff does not lower reader load somewhere, revert it.
 8. Make small ordered commits. A subtraction commit, then the reshape, then any follow-on cleanup. Shape them with the **sequence-verifiable-units** principle skill, so each behavior-preserving slice stays green before the next.

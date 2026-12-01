@@ -21,9 +21,7 @@ Apply `principle-incremental-verification`.
    * the `final verification` items expected to be met by now, or the Tasks named in the entry;
    * inside a Task, the list of Actionable Items, each marked executed or not yet executed;
    * whether this is a Task's own verification or the final verification, where nothing is excused;
-   * the judge requirements from the Run Settings;
-   * inside a Task, the smaller set of Checks to run, only if `task-decompose` chose one for this verification point because the whole layer is too slow. Otherwise the judge runs the whole layer.
-     # TODO (E-b, undecided): the sub-agent never sees the layer, so it cannot know the layer is slow or name Checks. Who decides on a smaller set: the judge, from how long the layer takes; the step 2 Verification Handler, by recording a fast-subset command in the Coverage Map; or the sub-agent, by naming `final verification` items whose Checks the judge runs?
+   * the judge requirements from the Run Settings.
 4. **The judge** works as its definition says: it picks the Baseline, runs the whole layer, compares, investigates every failure and returns a verdict. It never changes code or Checks.
 5. **Read only the verdict.** Then act on it, as `./handle-task.md` step 4.5 says inside a Task, or as below for a `verification` entry.
 
@@ -44,15 +42,22 @@ The judge replies with exactly this:
 
 For the Execution Agent.
 
-# TODO (M3d, undecided): every Task Branch is now verified with the latest Plan Branch taken in, and merged only if the Plan Branch has not moved since, so every state of the Plan Branch has already passed a verification of the whole layer. Decide: (1) whether `verification` entries run on the Plan Branch (checkpoints such as "Tasks 7.1 and 7.2 together") are still needed at all; (2) whether the final verification stays, as a second opinion, a guard against flaky Checks and the verdict the PR reports; (3) whether this fix loop (fix branches, resuming the owning Task's sub-agent) is still needed, since it only runs when a verification on the Plan Branch fails after a merge. This section is unchanged until then.
+The only such entry is the final verification: every other verification is run `with` its entry of work (`./handle-task.md`).
 
 1. **Run A Verification**, as above.
 2. **Save the verdict** as `plan/plan-<id>/verdicts/<entry id>.md`.
 3. **Pass:** mark the entry `done`.
 4. **A Check contradicts the plan:** mark the entry `needs-human` and write its record (`SKILL.md` step 3.2).
-5. **Problem:** follow the plan's `Problem Solving Philosophy` if it has a rule for it. Otherwise run the fix loop:
-   # TODO (Permissions / Problem Solving Philosophy, undecided): if the Problem Solving Philosophy is dropped, a regression is handled like any other failure (this fix loop) and there is no plan rule to check first. Decide whether it stays.
-   1. For each failed requirement, find the Task that owns it in the Coverage Map.
-   2. Resume that Task's Execution Sub-agent with a fix request: the verdict, verbatim, and a fix branch named `cross/plan-<id>-fix-<entry id>-<attempt>`. If no single Task owns the requirement, or the sub-agent cannot be resumed, spawn a fresh Execution Sub-agent with `./handle-task.md`, the verdict as its instructions, the plan paths and the fix branch.
-   3. When it reports that its fix is merged, run a new verification for the same entry.
-   4. Repeat up to the fix attempts in the Run Settings. When they run out, mark the entry `needs-human` and write its record.
+5. **Problem:** run the fix loop. It adds no Queue Entry: this entry stays `running`.
+   1. Spawn a fresh Execution Sub-agent with `./handle-task.md`, the verdict, verbatim, as its instructions in place of a Sub-plan, the plan paths and a fix branch named `cross/plan-<id>-fix-<attempt>`. Write its file list from the files the verdict names. It fixes the problem with `./bug-fix.md`, and merges only after its own verification passed.
+   2. When it reports that its fix is merged, run a new verification for the same entry.
+   3. Repeat up to the fix attempts in the Run Settings. When they run out, mark the entry `needs-human` and write its record.
+
+## After The User Merges Task PRs
+
+For the Execution Agent, with `Task merge approval` set to `hands-on`, when it is resumed and finds Task PRs the user merged on GitHub.
+
+1. **Bring the Plan Branch up to date** in the project root: `git -C <project root> pull --ff-only`.
+2. **Close the merged entries.** For each merged PR, mark its `task` entry and its `with` verification `done`, and remove its worktree and branch (`./merge.md`, "After A Merge").
+3. **See whether the result was verified.** It was if the tip of the Plan Branch has the same tree as a commit that a verdict in `plan/plan-<id>/verdicts/` passed (compare `git rev-parse <commit>^{tree}`). This is so when one PR was merged into a Plan Branch that had not moved since that Task's verification. Then go on.
+4. **Otherwise, Run A Verification** on the tip of the Plan Branch, as above, naming every Task merged so far, before starting any entry that waits for those Tasks. Save the verdict as `plan/plan-<id>/verdicts/merged-<commit>.md`. On a `problem`, run the fix loop of step 5 above.

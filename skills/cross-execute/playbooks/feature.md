@@ -1,17 +1,15 @@
 ### Feature
 
 # TODO (G, adapting the pstack method, undecided):
-# 1. `architect` (steps 2 and 4) can start an `arena` of agents for a large or contested design, but an Execution Sub-agent may only start one judge or Verification Handler at a time. Keep `architect` without `arena`, drop it, or design yourself?
-# 2. The throughput checkpoint (step 3) is about fanning work out to workers, but the sub-agent starts no helpers. Keep it, reword it for one agent, or drop it?
-# 3. "Commit liberally" (step 4) and "small, ordered commits" (step 6) clash with `handle-task.md` step 4.4, one commit per Actionable Item. Which wins?
-# 4. "Port shared-primitive improvements to all consumers" (step 4) can need files outside the entry's file list, which the hook now refuses. Drop it, or turn it into "report it"?
+# 1. The throughput checkpoint (step 3) is about fanning work out to workers, but the sub-agent starts no helpers. Keep it, reword it for one agent, or drop it?
+# 2. "Commit liberally" (step 4) and "small, ordered commits" (step 6) clash with `handle-task.md` step 4.4, one commit per Actionable Item. Which wins?
 
 ## When To Use
 The Actionable Item adds behavior that does not exist yet.
 
 ## Steps
 
-**You own the design. Plan, review, verify.** You build it yourself; you start no helpers.
+**You own the design. Plan, review, verify.** You build it yourself; the only helpers you start are the ones `handle-task.md` allows.
 
 1. Trace the affected subsystem.
 2. `architect` for the shape.
@@ -22,7 +20,7 @@ The Actionable Item adds behavior that does not exist yet.
    - **Smallest safe decomposition.** If one worker is best, name why.
 4. Write the code yourself, with a specific scope (file paths, named data shape and its organizing structure per **principle-model-the-domain**, a state machine over scattered booleans, a table/registry over branching, a typed model over repeated shape assumptions, chosen before you write logic, and success criteria).
 When the implementation admits multiple valid shapes (error handling, abstraction layer), choose by the Run Settings' rule for undecided choices and note the choice in your report.
-Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
+Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers on your file list and verify each. A consumer outside it is `needs-human`. Commit liberally.
 5. Verify on the matching surface by running the app or a throwaway script. This is not proof: the next judge's verdict is. "Inconclusive" or wrong-surface is not a pass. Flag it.
 6. Keep small, ordered commits.
    Use the **sequence-verifiable-units** principle skill, building, verifying, and committing each small unit before the next.
