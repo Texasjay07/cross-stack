@@ -1,6 +1,6 @@
 # Sub-plan: Write the conjure playbooks
 
-**plan-id:** 5  ·  **task-id:** 5.2  ·  **Date:** 2026-12-02  ·  **Status:** draft
+**plan-id:** 5  ·  **task-id:** 5.2  ·  **Date:** 2026-12-02  ·  **Status:** in progress
 
 
 **depends-on:** none

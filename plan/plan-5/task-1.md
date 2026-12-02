@@ -1,6 +1,6 @@
 # Sub-plan: Write the scope playbooks
 
-**plan-id:** 5  ·  **task-id:** 5.1  ·  **Date:** 2026-12-02  ·  **Status:** draft
+**plan-id:** 5  ·  **task-id:** 5.1  ·  **Date:** 2026-12-02  ·  **Status:** in progress
 
 
 **depends-on:** none
