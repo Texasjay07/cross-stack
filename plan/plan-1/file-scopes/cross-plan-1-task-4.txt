@@ -1,0 +1,3 @@
+docs/images/build.py
+docs/images/pick-a-skill.svg
+docs/images/agents.svg

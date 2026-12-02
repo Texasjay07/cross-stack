@@ -1,0 +1,3 @@
+skills/cross-plan/SKILL.md
+skills/cross-plan/templates/plan.md
+skills/cross-plan/templates/sub-plan.md

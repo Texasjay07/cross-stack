@@ -141,6 +141,14 @@ _Avoid_: result type, deliverable, format
 Whether the findings of a `Research Request` serve one specific task, choice or problem (`narrow`) or ground a field without a decision attached yet (`broad`). Set by the outcome wanted, not by the material read.
 _Avoid_: scope (alone; collides with `File Scope`), breadth, depth
 
+**Finding**:
+One sourced claim in a research report, with its source kind, date and confidence.
+_Avoid_: result, fact
+
+**Link Checker**:
+The fresh sub-agent of the `Research Agent` that opens every cited link, and keeps, downgrades or drops each `Finding` by whether its source says what the `Finding` claims.
+_Avoid_: verifier, fact-checker, judge
+
 **Plan Branch**:
 The one branch that collects all the work of one run of a plan, started from the branch the user was on.
 _Avoid_: feature branch, integration branch, run branch
@@ -168,6 +176,10 @@ _Avoid_: demo list, demo options
 **Sketch**:
 A quick drawing of the options of one interview question, shown to help the user choose between them. It is never a `Demo` and never listed in `Final Verification`.
 _Avoid_: mockup, wireframe, demo
+
+**Prototype**:
+Working code, partly dummy where it does not matter, that shows one or more ways *how* a result could be built. Unlike a `Demo`, which shows only *what*. Made by `/cross-prototype` and, when saved, kept with every option in a `prototypes/` folder.
+_Avoid_: spike, demo, mockup, proof of concept
 
 ## Relationships
 

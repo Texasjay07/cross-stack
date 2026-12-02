@@ -1,0 +1,2 @@
+skills/cross-plan/tools/plan-view.html
+skills/cross-plan/tools/serve-plan.py

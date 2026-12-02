@@ -1,0 +1,1 @@
+agents/cross-research-chef/AGENT.md
