@@ -27,7 +27,11 @@ _Avoid_: acceptance criteria, verification layer (that is the runnable `Checks`)
 
 **Current Delta**:
 The difference between the project as it is now and the `Final State`, listed as what must be added, changed or removed.
-_Avoid_: gap, diff
+_Avoid_: diff
+
+**Gap**:
+One entry of the `Current Delta`: one thing that must be added, changed or removed. Every `Gap` must be addressed by at least one `how` decision.
+_Avoid_: delta item, difference
 
 **Road Map**:
 The table in a plan that lists every `Task` with its `Sub-plan`, `File Scope`, the `Tasks` it waits for and whether it may run in parallel.
@@ -180,6 +184,34 @@ _Avoid_: mockup, wireframe, demo
 **Prototype**:
 Working code, partly dummy where it does not matter, that shows one or more ways *how* a result could be built. Unlike a `Demo`, which shows only *what*. Made by `/cross-prototype` and, when saved, kept with every option in a `prototypes/` folder.
 _Avoid_: spike, demo, mockup, proof of concept
+
+**Best-Option Filter**:
+The adversarial pass that drafts many options for a question, attacks them with evidence, and keeps the best 3–4 plus one "also considered" line.
+_Avoid_: option ranking, shortlist
+
+**Deep Module**:
+A module whose small interface hides a lot of behavior; deleting it would spread complexity to every caller.
+_Avoid_: component, service, wrapper
+
+**Shallow Module**:
+A module whose interface is nearly as complex as what it hides; deleting it would barely change its callers.
+_Avoid_: thin wrapper, pass-through
+
+**Seam**:
+The interface between two modules, where what is behind it can be swapped or tested without editing either side.
+_Avoid_: boundary, API, layer
+
+**Foundation Change**:
+A `how` decision that adds a module other code calls, changes what a module exposes, or moves behavior between modules. Editing the inside of one module is not one.
+_Avoid_: structural change, refactor
+
+**Depends-on Plans**:
+The plans that must be `done` before a plan may run: plans whose output it uses, plans that change the same files, or plans the user names.
+_Avoid_: prerequisites, blockers
+
+**Queued**:
+The status of a plan that was asked to run while a plan it depends on, or a running plan touching its files, was not done. It starts only on the user's yes.
+_Avoid_: blocked, waiting, pending
 
 ## Relationships
 
