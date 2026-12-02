@@ -195,3 +195,4 @@ docs/
 | [0004](docs/adr/0004-run-settings-belong-to-the-execution-agent.md) | Run Settings belong to the Execution Agent, never to the plan. |
 | [0005](docs/adr/0005-only-a-verification-handler-changes-the-verification-layer.md) | Only a Verification Handler changes the Verification Layer. |
 | [0006](docs/adr/0006-problem-handling-belongs-to-the-execution-agent.md) | How a run handles problems belongs to the Execution Agent, never to the plan. |
+| [0007](docs/adr/0007-decision-tree-playbook-ships-a-tested-template.md) | The Decision Tree playbook ships a tested template instead of being hand-built each time. |

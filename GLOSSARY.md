@@ -37,7 +37,7 @@ The exact files one `Task` may create, change or delete, recorded only in the pl
 _Avoid_: file list (that is a `Queue Entry`'s copy of it), allowed files
 
 **Demo Playbook**:
-The instructions for creating and showing one format of `Demo`, kept in `playbooks-demos/`.
+The instructions, and any template they use, for creating and showing one format of `Demo`, kept in `playbooks-demos/`.
 _Avoid_: demo type
 
 **Non-negotiable**:
@@ -123,6 +123,22 @@ _Avoid_: agent and autonomy settings, settings block, config
 **Permissions**:
 A plan's or `Sub-plan`'s rules for how its code may be edited, such as files that must not be touched or one kind of change that is allowed, each written as a plain sentence. A `Sub-plan`'s only narrow those of its plan. They never cover shipping or how a run handles problems.
 _Avoid_: Problem Solving Philosophy, Emergency Strategy
+
+**Research Request**:
+The input to one call of `/cross-research`: the question or topic to research, with optionally the caller's context, the wanted `Output Types` and whether to save the result.
+_Avoid_: research prompt, query, research task
+
+**Research Agent**:
+The agent that carries out one `Research Request` in the background from a fixed brief, runs the research playbooks and returns the findings. It never asks the user.
+_Avoid_: research chef, researcher, research orchestrator
+
+**Output Type**:
+One of the eight forms a `Research Request`'s findings can take: `answer`, `options`, `best-practices`, `standards`, `principles`, `explanation`, `examples` or `prototypes`. Each has its own playbook.
+_Avoid_: result type, deliverable, format
+
+**Research Scope**:
+Whether the findings of a `Research Request` serve one specific task, choice or problem (`narrow`) or ground a field without a decision attached yet (`broad`). Set by the outcome wanted, not by the material read.
+_Avoid_: scope (alone; collides with `File Scope`), breadth, depth
 
 **Plan Branch**:
 The one branch that collects all the work of one run of a plan, started from the branch the user was on.
