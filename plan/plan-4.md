@@ -62,7 +62,7 @@ Write a `/cross-prototype` skill that builds scrappy prototypes with code that a
 - Options: the agent decides how many from cost and how many truly different approaches exist. The person can add or drop options before the build.
 - Real code: every option contains code that runs. Whatever is being compared or decided is real. Parts already decided or unrelated may be dummy. The README marks every part REAL or DUMMY. A prototype where nothing runs is never presented.
 - Output: each option produces output when possible, and visual output when possible. A comparison of algorithms may be code only. Each option has a one-line run command.
-- Size: unless the person asked for more, each option is at most 300 non-blank code lines and at most 5 files (hard limit, N7).
+- Size: unless the person asked for more, each option is at most 600 non-blank code lines and at most 5 files (hard limit, N7).
 - Revise loop: it revises on request, including raising an option's fidelity, until the person approves an option or rejects them all.
 - Save question: after every approval, every time, including outside a plan, it asks with exactly four answers: current plan, another plan, project `prototypes/`, don't save. It is not asked when every option is rejected, and then nothing is kept and it says so.
 - Saved folder: `plan/plan-<id>/prototypes/<nn>-<slug>/` (or `prototypes/<nn>-<slug>/` at the project root) holds `README.md` and one folder per option, the unpicked ones too. The README has the question, the demo link (if any), the caller, an options table (approach, run command, real parts, dummy parts) and a verdict (pick, why, link or specs).
@@ -80,7 +80,7 @@ Write a `/cross-prototype` skill that builds scrappy prototypes with code that a
 - N4: Only the picked plan is edited, and only by appending to its `how` list. **Verify by:** diff of `plan/` after a run.
 - N5: Every option has code that runs, and the part being decided is REAL. **Verify by:** the README's REAL/DUMMY table, and each run command executes.
 - N6: A given demo's what is never changed. **Verify by:** `git diff` on the demo file is empty.
-- N7: Each option is at most 300 non-blank code lines and at most 5 files (a hard limit), unless the person asked for more in that run. **Verify by:** the size report.
+- N7: Each option is at most 600 non-blank code lines and at most 5 files (a hard limit), unless the person asked for more in that run. **Verify by:** the size report.
 - N14: The ask-first message contains each option, REAL/DUMMY per option, a size estimate, a one-line "why N", and the answers yes / no / change. **Verify by:** transcript.
 - N15: A running option may read real project files but never writes to them. **Verify by:** `git status` after trying every option.
 
