@@ -77,6 +77,34 @@ _Avoid_: expected passes, goal tests
 The file in the `Verification Layer` that lists every `final verification` item of a plan and its `Tasks`, with the `Checks` that prove it and where their `Evidence` lands.
 _Avoid_: traceability matrix, test plan
 
+**Run Record**:
+The one standard file a run of the `Verification Layer` leaves behind: the result, plain-words message and `Evidence` location of every `Check`, plus when the run started, on which commit, and the state of the project's files at that moment.
+_Avoid_: test report, results file, junit output
+
+**Seam Map**:
+The `Verification Layer`'s list of the project's modules, the `Seams` between them, and the `Checks` that sit at each one. It follows the `Design` when one exists.
+_Avoid_: module map, architecture map
+
+**Area**:
+One top-level group of the `Layer View`: a module from the `Seam Map`, or `Guards` for `Guard Checks` that belong to no single module.
+_Avoid_: category, section, component
+
+**Layer View**:
+The local page that shows the whole `Verification Layer` as of the latest `Run Record`: an overview of `Areas`, a tree down to each `Check`, and each `Check`'s state.
+_Avoid_: dashboard, test report, coverage page
+
+**Layer Snapshot**:
+The image of the whole `Layer View` and the folded list of failing and erroring `Checks` that go into a PR.
+_Avoid_: PR block, screenshot, test summary
+
+**Expected Red**:
+The state of a `Check` that fails because the work it checks is not done yet, as opposed to failing because something broke.
+_Avoid_: pending, todo, known failure
+
+**Stale Result**:
+A `Check`'s result from a run that started before the project's files last changed.
+_Avoid_: outdated, old result, cache
+
 **Execution Queue**:
 The list of everything one run of a plan will carry out, where each entry names the entries it must wait for. An entry may start as soon as everything it waits for is done.
 _Avoid_: execution stream, workstream, lane, track
@@ -161,6 +189,18 @@ _Avoid_: feature branch, integration branch, run branch
 The branch one `Task` is built on, started from the `Plan Branch` and merged back into it only after that `Task`'s own verification has passed.
 _Avoid_: entry branch, work branch
 
+**Verification Layer PR**:
+The PR, titled `<plan-id>.V`, that holds only a run's new or changed `Verification Layer` and must be merged before any `Task` starts.
+_Avoid_: test PR, layer PR, 0th task
+
+**Fix Ladder**:
+The fixed order of escalating `Fix Attempts` on a failing `Check`: a plain smallest fix, then a different fix that `interrogate` attacks, then a premise test and an `arena` redesign, then the user.
+_Avoid_: retry loop, fix loop
+
+**Fix Attempt**:
+One change made to turn a failing `Check` green, followed by a fresh `Judge`, kept only if no `Check` that passed before now fails.
+_Avoid_: retry, try, iteration
+
 **Context**:
 The section of a plan or Sub-plan that holds facts the user gave which fit no other field but could affect decisions, one tagged line per fact.
 _Avoid_: notes, background, scratch pad
@@ -189,6 +229,10 @@ _Avoid_: spike, demo, mockup, proof of concept
 The adversarial pass that drafts many options for a question, attacks them with evidence, and keeps the best 3–4 plus one "also considered" line.
 _Avoid_: option ranking, shortlist
 
+**Option Weighing**:
+The light pass, `/weigh-options`, that writes 3 options for one decision, scores them against the caller's rubric and picks one, recording why, with no sub-agents.
+_Avoid_: quick arena, mini best-options
+
 **Deep Module**:
 A module whose small interface hides a lot of behavior; deleting it would spread complexity to every caller.
 _Avoid_: component, service, wrapper
@@ -204,6 +248,30 @@ _Avoid_: boundary, API, layer
 **Foundation Change**:
 A `how` decision that adds a module other code calls, changes what a module exposes, or moves behavior between modules. Editing the inside of one module is not one.
 _Avoid_: structural change, refactor
+
+**Module**:
+Anything other code calls through an interface: a function, a file, a service, or, in a skill repo, a skill, playbook or principle.
+_Avoid_: component, unit, piece
+
+**Interface**:
+Everything a caller must know to use a module: its inputs, outputs, errors and the order it must be called in. It is the module's test surface.
+_Avoid_: API, door, signature
+
+**Adapter**:
+One concrete thing that sits behind a seam. One adapter makes a hypothetical seam; two make a real one.
+_Avoid_: implementation, plugin, driver
+
+**Leverage**:
+How much behavior a caller gets per thing it has to learn about a module's interface.
+_Avoid_: power, reuse
+
+**Locality**:
+How much of one concept's behavior lives in one module, so a change to it touches one place.
+_Avoid_: cohesion, encapsulation
+
+**Design**:
+The approved output of `/cross-design`: a module map with each module's interface, what it hides, and which tests sit at which seam.
+_Avoid_: architecture doc, blueprint, spec
 
 **Depends-on Plans**:
 The plans that must be `done` before a plan may run: plans whose output it uses, plans that change the same files, or plans the user names.
